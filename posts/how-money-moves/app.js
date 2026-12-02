@@ -913,8 +913,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     hydrateInlineBrands();
-    initTypewriter();
-    initScrollChrome();
     initRealMediaMosaic();
     initLedgerTable();
     initTernaryPlot();
