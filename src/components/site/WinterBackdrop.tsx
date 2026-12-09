@@ -1,16 +1,8 @@
-import { useEffect, useId, useState } from "react";
+import { useId } from "react";
 
 /** Extract the uploaded drawing's ink; the paper is replaced by the CSS ground. */
 export function WinterBackdrop() {
   const id = useId();
-  const [motion, setMotion] = useState(false);
-  useEffect(() => {
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setMotion(!preference.matches);
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
   return (
     <div className="hero-winter-backdrop" aria-hidden="true">
       <svg className="hero-ink-pattern" width="100%" height="100%">
@@ -49,18 +41,6 @@ export function WinterBackdrop() {
             <stop offset=".5" className="winter-ink-warm" />
             <stop offset=".72" className="winter-ink-cool" />
             <stop offset="1" className="winter-ink-deep" />
-            {motion && (
-              <animateTransform
-                attributeName="gradientTransform"
-                type="translate"
-                values="-.45 0;.45 0;-.45 0"
-                dur="20s"
-                repeatCount="indefinite"
-                calcMode="spline"
-                keyTimes="0;.5;1"
-                keySplines=".45 0 .55 1;.45 0 .55 1"
-              />
-            )}
           </linearGradient>
         </defs>
         <rect width="100%" height="100%" fill={`url(#${id}-flow)`} mask={`url(#${id}-mask)`} />

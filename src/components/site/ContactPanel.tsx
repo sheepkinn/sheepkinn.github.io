@@ -5,62 +5,54 @@ import { contactPanel } from "@/data/content";
 // on a clock: scrolling 100px moves its track 60px, 80px or 120px.
 const groups = [
   {
-    period: 2125,
-    speed: 0.6,
-    phase: 812,
+    period: 2480,
+    speed: 0.45,
+    phase: 620,
     shapes: [
-      [74, 0, 62, 122, 14],
-      [26.5, 669.5, 83, 180, 14],
-      [0, 1397, 42, 180, 14],
+      [20, 0, 126, 210, 16],
+      [54, 1180, 112, 188, 16],
     ],
   },
   {
-    period: 2386,
-    speed: 0.8,
-    phase: 1977,
+    period: 2760,
+    speed: 0.82,
+    phase: 1440,
     shapes: [
-      [8, 0, 112, 180, 14],
-      [15, 586, 106, 180, 14],
-      [47, 1123, 89, 180, 21],
-      [0, 1660, 96, 178, 14],
+      [10, 0, 148, 236, 18],
+      [44, 960, 118, 196, 16],
+      [0, 1880, 132, 216, 18],
     ],
   },
   {
-    period: 1428,
-    speed: 0.6,
-    phase: 778,
+    period: 2180,
+    speed: 0.58,
+    phase: 980,
     shapes: [
-      [53, 0, 83, 172, 14],
-      [26.5, 411.67, 83, 133, 14],
-      [50.5, 784.33, 35, 68, 14],
-      [0, 1092, 83, 136, 14],
+      [32, 0, 108, 178, 14],
+      [12, 1060, 124, 206, 16],
     ],
   },
   {
-    period: 2151,
-    speed: 1.2,
-    phase: 1460,
+    period: 2620,
+    speed: 0.72,
+    phase: 1820,
     shapes: [
-      [43, 0, 50, 139, 14],
-      [53, 525, 83, 122, 14],
-      [0, 1033, 83, 180, 14],
-      [26.5, 1599, 83, 180, 14],
+      [18, 0, 136, 224, 18],
+      [48, 920, 106, 174, 14],
+      [8, 1760, 128, 210, 16],
     ],
   },
 ];
-// Nine staggered lanes preserve the reference's broad/narrow rhythm.
+// Six architectural monolith lanes frame the centered About Me card.
 const lanes = [
   [0, 0],
-  [0.12, 3],
-  [0.245, 2],
-  [0.365, 1],
-  [0.5, 0],
-  [0.635, 3],
-  [0.755, 2],
-  [0.88, 1],
+  [0.18, 1],
+  [0.35, 2],
+  [0.65, 2],
+  [0.82, 3],
   [1, 0],
 ];
-const blockScale = 1.35;
+const blockScale = 1.95;
 
 export function ContactPanel() {
   const section = useRef<HTMLElement>(null);

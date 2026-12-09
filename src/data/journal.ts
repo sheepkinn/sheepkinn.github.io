@@ -62,7 +62,7 @@ export const homepage = {
   featured: { en: "FEATURED", ja: "精选", count: 3 },
   latest: { en: "LATEST", ja: "最新刊载", desktopCount: 8, mobileCount: 4 },
   artworks: { en: "ARTWORKS", ja: "绘画作品", count: 3, more: "查看全部绘画", href: "/artworks" },
-  stories: { en: "STORIES", ja: "文字博客", count: 4, more: "阅读全部文字" },
+  stories: { en: "STORIES", ja: "文字博客", count: 5, more: "阅读全部文字" },
   shelf: { en: "REVIEWS", ja: "作品评价", count: 13, more: "查看全部作品评价" },
   sketches: { en: "SKETCH LOG", ja: "绘画练习日志", more: "更多练习", href: "/sketches" },
   movie: { en: "MOVIE", ja: "视频作品", count: 4, more: "查看全部视频" },
@@ -70,12 +70,35 @@ export const homepage = {
     "博客与项目资料来自 Sheepkinn 的原站仓库；缺少封面时使用几何艺术占位图。未发布栏目中的图片仅为版面预留，不代表个人画作。",
 };
 
+// Standalone interactive articles hosted under reader/public/posts/
+const standaloneArticles: JournalEntry[] = [
+  {
+    slug: "how-money-moves",
+    href: "/posts/how-money-moves/",
+    title: "一笔钱的旅程 · How Money Moves",
+    summary:
+      "卡片轻触终端，1.2 秒后小票就打出来了，但真金白银一分都没有离开银行。顺着一笔 $100 刷卡交易，拆解发卡行、收单行、卡组织与央行、三方与四方模式、清结算、复式记账、手续费分配与交易安全。",
+    date: "2026-12-02",
+    category: "article",
+    tags: ["支付基础设施", "清结算", "复式记账", "金融科技"],
+    image: "/posts/how-money-moves/assets/cover-how-money-moves.jpg",
+    imageAlt: "一笔钱的旅程 · 咖啡馆暗调大理石桌面信用卡非接触支付",
+    featured: true,
+    editorialOrder: 0,
+    body: [],
+  },
+];
+
 // Astro owns article bodies and validates frontmatter before this metadata is generated.
-const articleEntries = astroPosts.map((post): JournalEntry => ({
-  ...post,
-  category: "article",
-  body: [],
-}));
+const articleEntries: JournalEntry[] = [
+  ...standaloneArticles,
+  ...astroPosts.map((post, index): JournalEntry => ({
+    ...post,
+    category: "article",
+    editorialOrder: post.editorialOrder ?? index + 1,
+    body: [],
+  })),
+];
 export const journalEntries: JournalEntry[] = [
   ...articleEntries,
   ...ARTWORKS.map((work): JournalEntry => ({
@@ -167,6 +190,10 @@ interface FeaturedFraming {
 
 // Keyed by artwork ID or article slug. Positions are CSS object-position values.
 const featuredFraming: Partial<Record<string, FeaturedFraming>> = {
+  "how-money-moves": {
+    position: "50% 50%",
+    mobilePosition: "50% 50%",
+  },
   "x-2088810203861111197": {
     position: "54% 29%",
     mobilePosition: "58% 32%",
@@ -187,8 +214,8 @@ const featuredFraming: Partial<Record<string, FeaturedFraming>> = {
 
 const featuredWithImages = articleEntries
   .filter((entry) => entry.image)
-  .sort((a, b) => a.editorialOrder! - b.editorialOrder!);
-const featuredEntries = featuredWithImages.length ? featuredWithImages : publishedArtworks;
+  .sort((a, b) => (a.editorialOrder ?? 0) - (b.editorialOrder ?? 0));
+const featuredEntries = [...featuredWithImages, ...publishedArtworks];
 export const featuredSlides = featuredEntries.slice(0, homepage.featured.count).map((entry) => ({
   ...entry,
   image: entry.image!,

@@ -20,6 +20,7 @@
 @import "./styles/entrance.css";
 @import "./styles/hero-masthead.css";
 @import "./styles/home-scroll-motion.css";
+@import "./styles/editorial-refresh.css";
 @import "../reader/src/styles/reader-transition.css";
 
 @custom-variant dark (&:is(.dark *));
