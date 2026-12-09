@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-reader-reveal]::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    background: var(--paper, var(--color-background));
+    animation: reader-page-appear 240ms ease-out both;
+  }
+}
+
+@keyframes reader-page-appear {
+  from { opacity: 0.28; }
+  to { opacity: 0; visibility: hidden; }
+}

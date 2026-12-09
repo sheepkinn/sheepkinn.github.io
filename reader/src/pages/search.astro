@@ -1,0 +1,36 @@
+---
+import '../styles/pages/search.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="全文搜索"
+  description="在本站文章中查找文字、想法与记录。"
+  robots="noindex, follow"
+>
+  <main id="main-content" class="page-main shell">
+    <header class="page-masthead">
+      <span class="eyebrow">FIND SOMETHING / 全文检索</span><h1>寻找一个想法。</h1><p>
+        搜索标题、正文和那些藏在字里行间的细节。
+      </p>
+    </header>
+    <div id="search" class="search-ui" aria-busy="true">
+      <p class="search-loading" role="status">正在准备索引…</p><noscript
+        ><style>
+          .search-loading {
+            display: none;
+          }
+        </style><p>
+          搜索需要 JavaScript。可以继续浏览<a href={withBase('/posts/')}>文章档案</a>、<a
+            href={withBase('/tags/')}>标签索引</a
+          >。
+        </p></noscript>
+    </div>
+  </main>
+  <script>
+    import { onReady } from '../scripts/mount';
+    import { mountSearchPage } from '../scripts/search-page';
+    onReady(mountSearchPage);
+  </script>
+</BaseLayout>

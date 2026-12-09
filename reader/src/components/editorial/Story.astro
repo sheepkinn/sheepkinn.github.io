@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { postUrl, type Post } from '../../lib/posts';
+import PostMeta from './PostMeta.astro';
+interface Props {
+  post: Post;
+  variant?: 'lead' | 'secondary' | 'selection';
+  index?: string;
+}
+const { post, variant = 'selection', index = '01' } = Astro.props;
+const data = post.data;
+const hasImage = !!data.heroImage && data.editorialLayout !== 'text';
+---
+
+<article
+  class:list={[
+    'story',
+    `story--${variant}`,
+    `story--${data.editorialLayout}`,
+    { 'story--text': !hasImage },
+  ]}
+>
+  <a href={postUrl(post)} class="story-link">
+    {
+      hasImage && data.heroImage && (
+        <div class="story-image">
+          <>
+            <Image
+              src={data.heroImage}
+              alt={data.coverAlt ?? data.title}
+              widths={variant === 'lead' ? [480, 800, 1200, 1600] : [360, 600, 900]}
+              sizes={
+                variant === 'lead'
+                  ? '(max-width: 700px) 92vw, (max-width: 1100px) 62vw, 880px'
+                  : '(max-width: 700px) 92vw, 30vw'
+              }
+              format="webp"
+              quality={80}
+              loading={variant === 'lead' ? 'eager' : 'lazy'}
+              fetchpriority={variant === 'lead' ? 'high' : 'auto'}
+              style={`object-position:${data.coverPosition}`}
+            />
+            <span class="image-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </>
+        </div>
+      )
+    }
+    <div class="story-body">
+      {
+        !hasImage && (
+          <span class="story-number" aria-hidden="true">
+            {index}
+            <span>FIELD NOTES</span>
+          </span>
+        )
+      }
+      <PostMeta post={post} />
+      <h2>{data.title}</h2>
+      <p class="story-description">{data.description}</p>
+      {
+        variant === 'lead' && (
+          <span class="read-story">
+            阅读全文 <span aria-hidden="true">↗</span>
+          </span>
+        )
+      }
+    </div>
+  </a>
+</article>

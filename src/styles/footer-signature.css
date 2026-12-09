@@ -1,0 +1,42 @@
+.footer-signature {
+  margin-top: 40px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.footer-signature > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 280;
+  touch-action: pan-y pinch-zoom;
+}
+
+.footer-signature-letters {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 270px;
+  font-weight: 700;
+  letter-spacing: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+.footer-signature-reflection {
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.footer-signature svg[data-active="true"] .footer-signature-reflection {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .footer-signature-reflection {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-signature-reflection {
+    transition: none;
+  }
+}

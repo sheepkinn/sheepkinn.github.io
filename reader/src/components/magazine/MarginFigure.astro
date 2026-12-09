@@ -1,0 +1,13 @@
+---
+import Figure, { type FigureProps } from './Figure.astro';
+
+type Props = FigureProps & { side?: 'left' | 'right' };
+const { side = 'right', ...figure } = Astro.props;
+const placement = `mag-margin mag-margin--${side}`;
+---
+
+<Figure
+  sizes="(min-width: 64rem) 20rem, (min-width: 38rem) 12rem, 90vw"
+  {...figure}
+  class={placement}
+/>

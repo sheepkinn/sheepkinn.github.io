@@ -1,0 +1,99 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import '../styles/magazine-article.css';
+import BaseLayout from './BaseLayout.astro';
+import Figure from '../components/magazine/Figure.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  description: string;
+  category: string;
+  byline: string;
+  avatar?: ImageMetadata;
+  date: string;
+  dateLabel: string;
+  readingTime?: number;
+  cover?: ImageMetadata;
+  coverAlt?: string;
+  coverCaption?: string;
+  coverCredit?: string;
+  preview?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  description,
+  category,
+  byline,
+  avatar,
+  date,
+  dateLabel,
+  readingTime,
+  cover,
+  coverAlt,
+  coverCaption,
+  coverCredit,
+  preview = false,
+} = Astro.props;
+const fullTitle = subtitle ? `${title}：${subtitle}` : title;
+---
+
+<BaseLayout
+  title={fullTitle}
+  description={description}
+  image={cover}
+  type="article"
+  pubDate={date}
+  robots={preview ? 'noindex, nofollow' : undefined}
+>
+  <main id="main-content" class="mag-main" data-pagefind-ignore={preview ? 'all' : undefined}>
+    <article
+      class="mag-article"
+      aria-labelledby="mag-title"
+      data-pagefind-body={preview ? undefined : true}
+    >
+      <header class="mag-header">
+        <h1 class="mag-headline" id="mag-title">{fullTitle}</h1>
+        {
+          cover && (
+            <Figure
+              class="mag-cover"
+              src={cover}
+              alt={coverAlt ?? ''}
+              caption={coverCaption}
+              credit={coverCredit}
+              ratio="var(--mag-cover-ratio)"
+              position="center 68%"
+              sizes="(min-width: 96rem) 88rem, 92vw"
+              loading="eager"
+            />
+          )
+        }
+        <div class="mag-introduction">
+          <p class="mag-deck">{description}</p>
+          <p class="mag-byline">
+            {avatar && <Image src={avatar} width={88} height={88} alt={`${byline} 的头像`} format="webp" />}
+            <span>{byline}</span>
+          </p>
+          <div class="mag-dateline">
+            <time datetime={date}>{dateLabel}</time>
+            {readingTime && <span>约 {readingTime} 分钟</span>}
+            <span>{category}</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="mag-body"><slot /></div>
+      {
+        Astro.slots.has('end') && (
+          <footer class="mag-end">
+            <slot name="end" />
+          </footer>
+        )
+      }
+    </article>
+  </main>
+</BaseLayout>

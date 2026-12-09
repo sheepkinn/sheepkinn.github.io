@@ -1,0 +1,18 @@
+---
+interface Props {
+  id?: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<header class="mag-section-intro">
+  <h2 id={id}>{title}</h2>
+  {
+    Astro.slots.has('default') && (
+      <div class="mag-section-deck">
+        <slot />
+      </div>
+    )
+  }
+</header>

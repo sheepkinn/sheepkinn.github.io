@@ -1,0 +1,30 @@
+---
+import MagazineArticle from '../../../layouts/MagazineArticle.astro';
+import Article, { frontmatter } from '../../../demos/article-layout.mdx';
+import cover from '../../../../../src/assets/art-interior.jpg';
+import avatar from '../../../../../public/images/legacy/avatar.jpg';
+import { SITE_AUTHOR } from '../../../consts';
+---
+
+<MagazineArticle
+  title={frontmatter.title}
+  subtitle={frontmatter.subtitle}
+  description={frontmatter.description}
+  category={frontmatter.category}
+  byline={SITE_AUTHOR}
+  avatar={avatar}
+  date={frontmatter.date}
+  dateLabel={frontmatter.dateLabel}
+  readingTime={frontmatter.readingTime}
+  cover={cover}
+  coverAlt="日光从左侧窗户照进浅色房间，木楼梯旁放着一把淡粉色椅子"
+  coverCaption="午后的光把一把椅子暂时从房间里认了出来。"
+  coverCredit="仓库示例摄影"
+  preview
+>
+  <Article />
+  <p slot="end">
+    本文为原创排版示例。摄影与插画复用自仓库中的 BRUTUS Editorial Club 与 Half of Eight
+    Journal，随文仅作演示。
+  </p>
+</MagazineArticle>

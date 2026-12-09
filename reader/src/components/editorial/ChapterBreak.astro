@@ -1,0 +1,11 @@
+---
+interface Props {
+  number: string;
+  title: string;
+}
+const { number, title } = Astro.props;
+---
+
+<div class="chapter-break" role="separator" aria-label={title}>
+  <span aria-hidden="true">{number}</span><strong>{title}</strong>
+</div>

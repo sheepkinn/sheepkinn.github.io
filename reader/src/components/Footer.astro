@@ -1,0 +1,29 @@
+---
+import { editorial } from '../config/editorial';
+import { withBase } from '../utils/paths';
+---
+
+<footer class="site-footer">
+  <div class="shell footer-top">
+    <div>
+      <a href={withBase('/')} class="footer-wordmark">{editorial.title}</a><p>
+        保持好奇，认真生活。<br />Keep noticing. Keep making.
+      </p>
+    </div>
+    <div class="footer-note">
+      <span class="eyebrow">A NOTE FROM THE EDITOR</span><p>
+        把学习的痕迹、偶然的发现，<br />和还没完成的想法，留在这里。
+      </p>
+    </div>
+    <nav aria-label="页脚导航">
+      <a href={withBase('/posts/')}>全部文章 ↗</a><a href={withBase('/about/')}>关于 Sheepkinn ↗</a><a
+        href={withBase('/rss.xml')}>RSS 订阅 ↗</a
+      ><a href="https://github.com/sheepkinn">GitHub ↗</a>
+    </nav>
+  </div>
+  <div class="shell footer-bottom">
+    <span>© {new Date().getFullYear()} SHEEPKINN</span><span>独立书写 · 不定期出版</span><a
+      href={withBase('/colophon/')}>制作与鸣谢</a
+    ><a href="#top">回到页首 ↑</a>
+  </div>
+</footer>

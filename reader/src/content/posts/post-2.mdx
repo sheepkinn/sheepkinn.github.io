@@ -1,0 +1,68 @@
+---
+title: "12 月 3 日小记"
+description: "在 WSL 中安装与配置 Gemini CLI：一些问题，以及当时找到的解决方法。"
+pubDate: "2025-12-04"
+category: "技术"
+tags: ["Gemini CLI","WSL","npm"]
+series: "从零开始的个人网站"
+editorialLayout: "text"
+editorialWeight: 30
+marginNotes: true
+---
+
+import Sidenote from "../../components/magazine/Sidenote.astro";
+
+## 12 月 3 日小记
+
+今天上午写了 12 月 2 日的小记，然后今天没有对网站相关的部分做出改动。今天下午主要尝试在 <Sidenote number={1} id="note-wsl" term="wsl"><strong>WSL</strong> 是适用于 Linux 的 Windows 子系统，可以在 Windows 上运行 Linux 发行版和命令行工具。参见 <a href="https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux">WSL（维基百科）</a>。</Sidenote> 中下载和配置 <Sidenote number={2} id="note-gemini-cli" term="gemini-cli"><strong>Gemini CLI</strong> 是 Google 的开源命令行工具，可以在终端里与 Gemini 交互。CLI 是「命令行界面」的缩写。参见 <a href="https://geminicli.com/docs/">Gemini CLI 官方文档</a>和 <a href="https://en.wikipedia.org/wiki/Command-line_interface">命令行界面（维基百科）</a>。</Sidenote>。虽然 m1ng 学长给我提供了三段代码，但是实践起来在我的 wsl 中还是遇到了一点问题。
+
+```bash
+# 先获取脚手架工具 npm，属于 nodejs
+sudo pacman -S node
+
+# 再全局安装 gemini-cli
+
+npm i -g @google/gemini-cli@latest
+
+# 启动 gemini-cli 在浏览器关联谷歌账户即可
+
+gemini
+```
+
+首先，就是运行后 <Sidenote number={3} id="note-pacman" term=" sudo pacman -S node"><span slot="source"><code> sudo pacman -S node</code></span><strong>pacman</strong> 是 Arch Linux 的软件包管理器，负责安装、升级和移除系统软件包。参见 <a href="https://en.wikipedia.org/wiki/Pacman_(package_manager)">pacman（维基百科）</a>。</Sidenote>，会显示 _not found_。原因是在 **Arch Linux** 中 <Sidenote number={4} id="note-nodejs" term="node.js"><span slot="source"><strong>node.js</strong></span><strong>Node.js</strong> 是在浏览器之外运行 JavaScript 的环境。这个例子里，它负责运行 npm 安装的 Gemini CLI。参见 <a href="https://en.wikipedia.org/wiki/Node.js">Node.js（维基百科）</a>。</Sidenote> 包名称已经更新为 **nodejs**。所以只要写`sudo pacman -S nodejs`就可以完成下载。
+
+然后，在运行安装 gemini-cli 的时候我又遇到了问题。当我使用`which gemini`时，显示我的 gemini 安装到了 **windows 目录下**，这使得我**无法打开** gemini。
+
+> [!NOTE]我的解决方法
+>
+> 运行`mkdir -p ~/.npm-global`在 Arch WSL 的目录下创建一个名为`.npm-global`的隐藏文件夹。
+>
+> 运行`npm config set prefix '~/.npm-global`告诉 <Sidenote number={5} id="note-npm" term="npm"><strong>npm</strong> 用来安装和管理 JavaScript 软件包。<code>-g</code> 表示全局安装，<code>prefix</code> 则设置全局安装使用的目录前缀。参见 <a href="https://en.wikipedia.org/wiki/Npm">npm（维基百科）</a>。</Sidenote> 将所有全局安装包放在这里。
+>
+> 运行`nvim ~/.bashrc`用自己喜欢的编辑器打开 <Sidenote number={6} id="note-bashrc" term="bash 配置文件"><strong>Bash</strong> 是一种命令行解释器。交互式的非登录 Bash 通常会读取用户目录下的 <code>~/.bashrc</code>，所以可以在这里配置环境变量和命令别名。参见 <a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">Bash（维基百科）</a>。</Sidenote>（我用的是 neovim ）。
+>
+> 在末尾添加以下`export PATH="$PATH:$HOME/.npm-global/bin`把新的目录添加到<Sidenote number={7} id="note-path" term="$PATH"><strong>PATH</strong> 是一组供终端查找可执行文件的目录。直接输入 <code>gemini</code> 时，Shell 会依次到这些目录里查找这个命令。参见 <a href="https://en.wikipedia.org/wiki/PATH_(variable)">PATH（维基百科）</a>。</Sidenote> 变量中，保存并退出。
+>
+> 运行`source ~/.bashrc`激活新的配置。
+>
+> 运行`npm config get prefix`验证配置路径，如果输出`/home/用户名/.npm-global`就代表成功了。
+>
+> 没有问题然后就重新安装 gemini cli `npm install -g @google/gemini-cli@latest`
+>
+> 此时再`which gemini`应该就会输出`/home/yonagi/.npm-global/bin/gemini`
+
+最后，是我遇到的最大的问题，每当我输入`gemini`时，就会整个终端就会卡住，但是输入`gemini --help`就可以正常输出。经过我的多方测试下发现是/gemini/settings.json 内部的问题导致。
+
+解决方法首先是用文本编辑器`nvim ~/.gemini/settings.json`打开配置文件，确保内容只能是
+
+```json
+{
+  "api_key": "你的GeminiAPI"
+}
+```
+
+如果多了一部分东西大概率是通过网页登陆的凭证，由于登陆凭证在 WSL 中失败可能性高，使用应该把它删去后保存配置文件并退出。
+
+此时再输入`gemini`就可以正常进入，然后选择第二项 APL 登录，再次输入 <Sidenote number={8} id="note-api-key" term="API"><strong>API 密钥</strong>是程序调用服务时使用的一种凭证。这里指上一段 <code>api_key</code> 字段中的值。参见 <a href="https://en.wikipedia.org/wiki/API_key">API 密钥（维基百科）</a>。</Sidenote> 就可以在终端使用 Gemini 了。o(￣ ▽ ￣)ｄ
+
+![当时在 WSL 中运行 Gemini CLI 的终端截图](../../assets/legacy/gemini111.png)

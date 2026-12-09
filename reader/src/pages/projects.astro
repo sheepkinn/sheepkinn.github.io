@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { editorial } from '../config/editorial';
+---
+
+<BaseLayout title="创作与实验" description="Sheepkinn 的网页实验、工具与个人创作。">
+  <main id="main-content" class="page-main shell">
+    <header class="page-masthead">
+      <span class="eyebrow">SELECTED WORK / ONGOING EXPERIMENTS</span><h1>让想法，发生。</h1><p>
+        一些工具，一些游戏，一些出于好奇而动手做的东西。
+      </p>
+    </header>
+    <div class="project-grid">
+      {
+        editorial.projects.map((project) => (
+          <article class="project">
+            <>
+              <a href={project.href} aria-label={`打开 ${project.title}`}>
+                <div class={`project-art project-art--${project.graphic}`} aria-hidden="true">
+                  {project.graphic === 'coin' ? '¥' : project.graphic === 'type' ? 'Aa' : '</>'}
+                </div>
+              </a>
+              <span class="eyebrow">
+                {project.number} / {project.type}
+              </span>
+              <h2>
+                <a href={project.href}>{project.title}</a>
+              </h2>
+              <p>{project.description}</p>
+              <div class="project-links">
+                <>
+                  <a href={project.href}>打开作品 ↗</a>
+                  <a href={project.source}>查看源码 ↗</a>
+                </>
+              </div>
+            </>
+          </article>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

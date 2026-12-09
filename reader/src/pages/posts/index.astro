@@ -1,0 +1,22 @@
+---
+import PostFeed from '../../components/PostFeed.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { publishedPosts } from '../../lib/posts';
+import { withBase } from '../../utils/paths';
+const posts = await publishedPosts();
+---
+
+<BaseLayout title="文章档案" description="所有文章、观察与日常记录。">
+  <main id="main-content" class="page-main shell">
+    <header class="page-masthead">
+      <span class="eyebrow">THE ARCHIVE / {posts.length} ENTRIES</span><h1>文章档案</h1><p>
+        一些学习的痕迹，一些生活的旁注。按自己的节奏，慢慢翻阅。
+      </p>
+    </header>
+    <nav class="archive-nav" aria-label="归档方式">
+      <a href={withBase('/categories/')}>按栏目浏览 ↗</a><a href={withBase('/tags/')}>标签索引 ↗</a
+      ><a href={withBase('/series/')}>专题阅读 ↗</a>
+    </nav>
+    <PostFeed posts={posts} initialVisible={8} />
+  </main>
+</BaseLayout>

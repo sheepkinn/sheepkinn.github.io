@@ -1,0 +1,11 @@
+---
+interface Props {
+  imageSide?: 'left' | 'right';
+}
+const { imageSide = 'left' } = Astro.props;
+---
+
+<div class:list={['mag-split', `mag-split--${imageSide}`]}>
+  <div class="mag-split-media"><slot name="media" /></div>
+  <div class="mag-split-copy"><slot /></div>
+</div>

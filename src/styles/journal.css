@@ -1,0 +1,353 @@
+/* Content adaptation only: the reference grid, proportions and 75% presentation
+   remain in the original section styles. */
+.demo-notice {
+  padding-block: 18px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.recommend-expander {
+  display: flex;
+}
+
+.latest-reserved {
+  display: none;
+}
+
+/* Both editions are SSR-rendered. CSS selects the right one before first paint,
+   so hydration never replaces eight desktop entries with four mobile entries. */
+.latest-edition-mobile {
+  display: none;
+}
+.latest-edition .latest-grid {
+  grid-template-rows: repeat(var(--latest-rows), minmax(122px, auto));
+}
+@media (max-width: 767px) {
+  .latest-edition-desktop {
+    display: none;
+  }
+  .latest-edition-mobile {
+    display: block;
+  }
+  .latest-edition .latest-grid {
+    grid-template-rows: repeat(var(--latest-rows), minmax(97px, auto));
+  }
+}
+
+@media (min-width: 768px) {
+  .latest-grid {
+    grid-auto-flow: column;
+  }
+}
+
+@media (min-width: 1024px) {
+  .latest-layout {
+    grid-template-columns: minmax(0, 1fr) 26%;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .latest-reserved {
+    display: block;
+    min-height: 480px;
+  }
+
+  .latest-story {
+    min-height: 122px;
+    min-width: 0;
+  }
+
+  .latest-story > .aspect-square {
+    border-radius: 6px;
+  }
+
+  .latest-story h3 {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .latest-pagination {
+    margin-top: 32px;
+    font-size: 13px;
+  }
+
+  .latest-pagination button {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+.latest-story:not(:has(> a)) > div {
+  grid-column: 1 / -1;
+  padding-block: 18px;
+  border-block: 1px solid #d9d9d9;
+}
+
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 10px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.entry-tags a:hover {
+  text-decoration: underline;
+}
+
+.sketch-contact-sheet {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+  width: 100%;
+  align-items: start;
+}
+
+.sketch-contact-sheet a {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.reference-teaser:has(.sketch-contact-sheet) .reference-teaser-image {
+  border-radius: 4px;
+}
+
+.reference-teaser:has(.sketch-contact-sheet) .reference-teaser-copy {
+  padding-inline: 0;
+}
+
+.sketch-contact-sheet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sketch-description {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #666;
+  margin-top: 8px;
+}
+
+.story-summary {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 12px;
+  padding-inline: 10px;
+  color: #666;
+}
+
+.movie-secondary > article:not(.movie-empty-slot):not(:has(> a)) {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.movie-secondary .story-summary {
+  padding-inline: 0;
+}
+
+.reading-more {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.homepage-tags {
+  display: none;
+}
+
+.sketch-more-images {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #f3f1ed;
+  color: #666;
+  font-size: 24px;
+  text-align: center;
+}
+
+.sketch-more-images small {
+  display: block;
+  font: 500 12px var(--font-display);
+}
+
+.sketch-more-images > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+}
+
+.sketch-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.journal-page {
+  padding-block: 60px 100px;
+}
+
+.journal-page h1 {
+  font-size: clamp(32px, 5vw, 76px);
+  line-height: 1.3;
+  margin-block: 28px;
+  overflow-wrap: anywhere;
+}
+
+.journal-reading {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.journal-reading p {
+  font-size: 18px;
+  line-height: 2;
+  margin-block: 20px;
+}
+
+.journal-reading img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.journal-reading figure {
+  margin-block: 40px;
+}
+
+.journal-reading figcaption {
+  margin-top: 10px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.journal-reading video {
+  width: 100%;
+}
+
+.journal-markdown {
+  overflow-wrap: anywhere;
+}
+.journal-markdown h2 {
+  margin: 48px 0 20px;
+  font-size: 30px;
+  font-weight: 700;
+}
+.journal-markdown h3 {
+  margin: 32px 0 14px;
+  font-size: 24px;
+  font-weight: 700;
+}
+.journal-markdown ul,
+.journal-markdown ol {
+  padding-left: 26px;
+  margin-block: 24px;
+  line-height: 2;
+}
+.journal-markdown ul {
+  list-style: disc;
+}
+.journal-markdown ol {
+  list-style: decimal;
+}
+.journal-markdown a,
+.journal-source a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.journal-markdown blockquote {
+  border-left: 3px solid #aaa;
+  padding: 4px 24px;
+  margin-block: 28px;
+  background: var(--paper);
+}
+.journal-markdown pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 24px;
+  margin-block: 28px;
+  border: 1px solid #ddd;
+  background: #f3f1ed;
+  font:
+    15px/1.8 ui-monospace,
+    monospace;
+  overflow-wrap: normal;
+}
+.journal-markdown :not(pre) > code {
+  background: #f3f1ed;
+  padding: 2px 5px;
+  font-size: 0.9em;
+}
+.journal-markdown hr {
+  border-top: 1px solid #ddd;
+  margin-block: 36px;
+}
+.journal-markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.journal-markdown th,
+.journal-markdown td {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 24px;
+}
+
+.archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-block: 30px;
+}
+
+.archive-filters [aria-current="page"] {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .story-summary,
+  .sketch-description {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .entry-tags {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+
+  .journal-reading p {
+    font-size: 18px;
+  }
+
+  .journal-page .section-title {
+    font-size: min(var(--mobile-heading-size), 11vw);
+  }
+}

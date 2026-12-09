@@ -1,0 +1,69 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import readingTimeLib from 'reading-time';
+import PostLayout from '../../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const allPosts = (await getCollection('posts'))
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+  return allPosts.map((post, index) => {
+    const slug = post.id;
+    return {
+      params: { slug },
+      props: {
+        post,
+        previous: allPosts[index + 1],
+        next: allPosts[index - 1],
+        relatedPosts: allPosts
+          .filter((p) => p.id !== post.id)
+          .sort((a, b) => {
+            const sameCategoryA = a.data.category && a.data.category === post.data.category ? 1 : 0;
+            const sameCategoryB = b.data.category && b.data.category === post.data.category ? 1 : 0;
+            if (sameCategoryA !== sameCategoryB) return sameCategoryB - sameCategoryA;
+            return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+          })
+          .slice(0, 3),
+      },
+    };
+  });
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  relatedPosts: CollectionEntry<'posts'>[];
+  previous?: CollectionEntry<'posts'>;
+  next?: CollectionEntry<'posts'>;
+}
+
+const { post, relatedPosts, previous, next } = Astro.props;
+const { Content, headings } = await render(post);
+const firstContentLine = post.body?.split(/\r?\n/).find((line) => {
+  const text = line.trim();
+  return text && !text.startsWith('import ');
+});
+const repeatsTitle = firstContentLine?.trim() === `## ${post.data.title}`;
+
+const cjkCharacters = (post.body ?? '').match(/[\u3000-\u9fff\uac00-\ud7af]/g)?.length ?? 0;
+const readingTime = Math.max(
+  1,
+  Math.round(
+    readingTimeLib((post.body ?? '').replace(/[\u3000-\u9fff\uac00-\ud7af]/g, '')).minutes +
+      cjkCharacters / 450
+  )
+);
+---
+
+<PostLayout
+  {...post.data}
+  readingTime={readingTime}
+  focusEffect={post.data.focusEffect}
+  relatedPosts={relatedPosts}
+  headings={headings}
+  repeatsTitle={repeatsTitle}
+  previous={previous}
+  next={next}
+>
+  <Content />
+</PostLayout>

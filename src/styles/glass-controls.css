@@ -1,0 +1,120 @@
+/* Frosting is limited to controls; editorial images and page surfaces stay crisp. */
+:is(
+  .reference-more,
+  .fashion-more,
+  .latest-pagination button,
+  .hero-caption button,
+  .site-navigation,
+  .site-menu-toggle,
+  .contact-card-button
+) {
+  --glass-fill: rgb(255 255 255 / 58%);
+  --glass-hover: rgb(255 255 255 / 78%);
+  --glass-border: rgb(255 255 255 / 68%);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  color: var(--foreground);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 48%),
+    0 2px 12px rgb(0 0 0 / 5%);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+:is(
+  .reference-more,
+  .fashion-more,
+  .latest-pagination button,
+  .hero-caption button,
+  .site-menu-toggle
+):hover {
+  background: var(--glass-hover);
+  color: var(--foreground);
+  border-color: rgb(255 255 255 / 85%);
+}
+
+.hero-caption button,
+.contact-panel .contact-card-button {
+  --glass-fill: rgb(255 255 255 / 12%);
+  --glass-hover: rgb(255 255 255 / 22%);
+  --glass-border: rgb(255 255 255 / 28%);
+  color: white;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 15%),
+    0 2px 12px rgb(0 0 0 / 8%);
+}
+
+.hero-caption button:hover {
+  color: white;
+}
+
+.site-header {
+  background: transparent;
+  pointer-events: none;
+}
+
+.site-header :is(nav, button, #mobile-navigation) {
+  pointer-events: auto;
+}
+
+.site-navigation {
+  padding: 12px 24px;
+  border-radius: 999px;
+}
+
+.site-navigation a {
+  padding-block: 6px;
+}
+
+.site-menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+@media (min-width: 1024px) {
+  .site-menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-menu-toggle {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@supports not (backdrop-filter: blur(10px)) {
+  :is(
+    .reference-more,
+    .fashion-more,
+    .latest-pagination button,
+    .site-navigation,
+    .site-menu-toggle
+  ) {
+    background: rgb(255 255 255 / 90%);
+  }
+  .hero-caption button,
+  .contact-panel .contact-card-button {
+    background: rgb(45 45 45 / 90%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .reference-more,
+    .fashion-more,
+    .latest-pagination button,
+    .hero-caption button,
+    .site-menu-toggle
+  ) {
+    transition: none;
+  }
+}

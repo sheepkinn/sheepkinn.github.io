@@ -1,0 +1,26 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+  caption?: string;
+}
+const { images, caption } = Astro.props;
+---
+
+<figure class="editorial-figure">
+  <div class="editorial-image-grid">
+    {
+      images.map((item) => (
+        <Image
+          src={item.src}
+          alt={item.alt}
+          widths={[300, 500, 800]}
+          sizes="(max-width: 800px) 44vw, 350px"
+          format="webp"
+          loading="lazy"
+        />
+      ))
+    }
+  </div>{caption && <figcaption>{caption}</figcaption>}
+</figure>

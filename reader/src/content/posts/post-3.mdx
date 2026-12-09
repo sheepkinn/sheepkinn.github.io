@@ -1,0 +1,35 @@
+---
+title: "12 月 4 日小记"
+description: "给博客增加代码高亮，给 U 盘写入系统。那些一点点完成的小事。"
+pubDate: "2025-12-05"
+category: "技术"
+tags: ["Website","Ventoy","Arch Linux"]
+series: "从零开始的个人网站"
+editorialLayout: "text"
+editorialWeight: 30
+marginNotes: true
+---
+
+import Sidenote from "../../components/magazine/Sidenote.astro";
+
+## 12 月 4 日小记
+
+先总结一下**网站更新**。今天针对博客界面，增加了网页渲染出来的代码块和代码行的边框阴影和代码块内的斑马线。增加了引用的样式，支持自定义（发起引用时第一行书写`<[!任意命名|＃十六进制表示颜色|一个emoji]你的标题`即可）规范了一下字体。增加了<Sidenote number={1} id="note-syntax-highlighting" term="代码高亮"><strong>语法高亮</strong>会按代码语言给关键字、字符串、注释等加上不同的颜色或字形，读代码时更容易分辨它们。参见 <a href="https://en.wikipedia.org/wiki/Syntax_highlighting">语法高亮（维基百科）</a>。</Sidenote>。
+
+---
+
+然后是**今日学习**。今天上午下了一个 <Sidenote number={2} id="note-diskgenius" term="diskgenius"><span slot="source"><code>diskgenius</code></span><strong>DiskGenius</strong> 是磁盘管理工具。文中用它来格式化 U 盘，它也提供分区管理和数据恢复功能。参见 <a href="https://www.diskgenius.com/">DiskGenius 官网</a>。</Sidenote>， 终于重新格式化了我的 u 盘，之前这个盘在我写了 Ubuntu 的<Sidenote number={3} id="note-disk-image" term="镜像"><strong>磁盘镜像</strong>用一个文件保存磁盘或光盘的内容和结构。这里的 Ubuntu 镜像包含安装系统所需的文件。参见 <a href="https://en.wikipedia.org/wiki/Disk_image">磁盘镜像（维基百科）</a>。</Sidenote>后就只读不写的来着，我还以为被写爆了，能救回来真是可喜可贺 🎉
+
+然后我照着 m1ng 学长给我的步骤，在我的 U 盘里安装了 <Sidenote number={4} id="note-ventoy" term="ventory"><span slot="source"><code>ventory</code></span><strong>Ventoy</strong> 可以把 U 盘做成启动盘。把多个系统镜像存进去后，开机可从菜单里选择要启动的镜像。参见 <a href="https://en.wikipedia.org/wiki/Ventoy">Ventoy（维基百科）</a>。</Sidenote>。ventory 真是个好东西啊，想写入系统镜像直接拖进去就好，而且还支持多个镜像放在同个盘里进行多引导。不仅如此，u 盘还可以正常使用，正常读写。然后我把我在<Sidenote number={5} id="note-mirror" term="清华源"><strong>镜像站</strong>会同步上游站点发布的文件，供用户从另一台服务器下载。这里的清华源提供了 Arch Linux 的安装镜像。参见 <a href="https://en.wikipedia.org/wiki/Mirror_site">镜像站（维基百科）</a>。</Sidenote>下载的 2025.12.1 日更新的 <Sidenote number={6} id="note-arch-linux" term="Arch Linux"><strong>Arch Linux</strong> 是一个滚动更新的 Linux 发行版。装好后可以持续更新现有系统和软件包。参见 <a href="https://en.wikipedia.org/wiki/Arch_Linux">Arch Linux（维基百科）</a>。</Sidenote> 镜像拖入了 u 盘，准备明天进行安装我的第三个系统 Arch。不过在安装之前，别忘记研究一下 <Sidenote number={7} id="note-grub" term="grub 双引导"><strong>GNU GRUB</strong> 是引导程序。电脑开机时，它负责加载操作系统。装有多套系统时，它也可以显示启动菜单。参见 <a href="https://en.wikipedia.org/wiki/GNU_GRUB">GNU GRUB（维基百科）</a>。</Sidenote>。
+
+---
+
+最后总结一下**网站问题**吧。
+
+- 手机上百度、夸克浏览器在不开代理的情况下无法访问到个人博客这个页面。虽然 Chrome 浏览器可以不开代理访问得到个人博客这个页面，但是可能只是<Sidenote number={8} id="note-web-cache" term="浏览器缓存"><strong>浏览器缓存</strong>会保存网页和图片等资源的副本，以便之后重用。在某些情况下，浏览器可能显示先前保存的内容。参见 <a href="https://en.wikipedia.org/wiki/Web_cache">网页缓存（维基百科）</a>。</Sidenote>。
+
+- 手机上百度、夸克进入网站后的 index 页面的动画展示正常，但是在 Chrome 浏览器上 retour 的上浮程度过高。目前不清楚明明设备不变，浏览器不同居然也会造成这个结果。不清楚是否是设备尺寸原因。电脑页面最大和拉伸至最窄在我的显示器上看到的都展示正常，不知在其他设备上会不会出现错误。
+
+- artide.html 和 <Sidenote number={9} id="note-css" term="style.css"><strong>CSS</strong> 用来描述网页的外观，例如字距、布局和动画。这里的 <code>style.css</code> 就是保存这些规则的样式表。参见 <a href="https://en.wikipedia.org/wiki/CSS">CSS（维基百科）</a>。</Sidenote> 代码都有接近五百行了，是否可以依据功能进行拆解出来，进行优化。
+
+- 还有就是存在的一些页面设计问题，还尚未完善。

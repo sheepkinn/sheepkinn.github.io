@@ -1,0 +1,12 @@
+---
+interface Props {
+  balance?: 'equal' | 'left' | 'right';
+  caption?: string;
+}
+const { balance = 'equal', caption } = Astro.props;
+---
+
+<figure class:list={['mag-pair', `mag-pair--${balance}`]}>
+  <div class="mag-pair-grid"><slot /></div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

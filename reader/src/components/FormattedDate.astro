@@ -1,0 +1,22 @@
+---
+import { DATE_LOCALE } from '../consts';
+import config from '../../astro-theme-config';
+
+interface Props {
+  date: Date;
+  class?: string;
+}
+
+const { date, class: className } = Astro.props;
+---
+
+<time class={className} datetime={date.toISOString()}>
+  {
+    date.toLocaleDateString(DATE_LOCALE, {
+      timeZone: config.site.timeZone,
+      year: 'numeric',
+      month: 'short',
+      day: '2-digit',
+    })
+  }
+</time>

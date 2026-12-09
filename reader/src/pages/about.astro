@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="关于 Sheepkinn"
+  description="Sheepkinn 的个人数字杂志。把学习过程、踩过的坑和偶尔冒出的想法留在这里。"
+>
+  <main id="main-content" class="page-main shell">
+    <header class="page-masthead">
+      <span class="eyebrow">ABOUT THE JOURNAL</span><h1>关于 Sheepkinn</h1><p>
+        SHEEPKINN
+      </p>
+    </header>
+    <section class="about-spread">
+      <h2>保持好奇。<br />亲手试试。<br />把它写下来。</h2><div>
+        <p>你好，我是 Sheepkinn，一名热衷于新技术的爱好者。兴趣大于一切。</p><p>
+          这里是一份持续生长的个人数字杂志。把学习过程、踩过的坑和偶尔冒出的想法留在这里，也给创作和日常的观察留出位置。
+        </p><p>文章不必有标准答案。记录本身，就能让一些容易忘记的时刻留下来。</p><p>
+          <a class="text-link" href={withBase('/posts/')}>从一篇文章开始 ↗</a>
+        </p><nav class="taxonomy-chips" aria-label="联系与订阅">
+          <a href="https://github.com/sheepkinn">GitHub ↗</a><a href={withBase('/rss.xml')}
+            >RSS 订阅 ↗</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

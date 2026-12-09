@@ -1,0 +1,10 @@
+/* Lenis owns wheel and anchor easing; do not stack browser smooth scrolling. */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,68 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+    /* The stationary heading drives its own movement, regardless of section height. */
+    .home-scroll-motion .section-heading {
+      --heading-travel: clamp(44px, 8svh, 78px);
+      view-timeline: --home-heading block;
+      view-timeline-inset: clamp(76px, 12svh, 108px) 0;
+    }
+
+    .home-scroll-motion .section-heading > :is(h2, p) {
+      animation: home-heading-push auto linear both;
+      animation-timeline: --home-heading;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .home-scroll-motion > section > :is(.editorial-wrapper, .reference-wrapper) {
+      view-timeline: --home-content block;
+    }
+
+    .home-scroll-motion
+      > section
+      > :is(.editorial-wrapper, .reference-wrapper)
+      > :not(.section-heading, .reference-heading) {
+      animation: home-content-rise auto cubic-bezier(0.25, 0.35, 0.4, 1) backwards;
+      animation-timeline: --home-content;
+      animation-range: entry 0% entry 82%;
+      transform-origin: center top;
+    }
+
+    .home-scroll-motion
+      > section
+      > :is(.editorial-wrapper, .reference-wrapper)
+      > :has(:focus-visible) {
+      animation: none;
+    }
+
+    @keyframes home-heading-push {
+      entry 0% {
+        transform: translateY(var(--heading-travel)) scale(0.86);
+        opacity: 0.25;
+        animation-timing-function: cubic-bezier(0.4, 0.12, 0.45, 0.92);
+      }
+      cover 29% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      cover 71% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+        /* Time-reverse the entry curve over the same scroll distance. */
+        animation-timing-function: cubic-bezier(0.55, 0.08, 0.6, 0.88);
+      }
+      exit 100% {
+        transform: translateY(calc(-1 * var(--heading-travel))) scale(0.86);
+        opacity: 0.25;
+      }
+    }
+
+    @keyframes home-content-rise {
+      from {
+        transform: translateY(clamp(48px, 8svh, 76px)) scale(0.94);
+      }
+      to {
+        transform: translateY(0) scale(1);
+      }
+    }
+  }
+}

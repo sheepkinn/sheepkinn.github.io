@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout title="制作与鸣谢" description="SHEEPKINN 的设计、技术与素材说明。">
+  <main id="main-content" class="page-main shell">
+    <header class="page-masthead">
+      <a class="back-link" href={withBase('/')} data-editorial-home>← 返回首页</a>
+      <span class="eyebrow">COLOPHON</span><h1>制作与鸣谢</h1><p>一个可以长期写下去的地方。</p>
+    </header>
+    <div class="colophon-copy">
+      <h2>设计与实现</h2><p>
+        本站使用原创网格、刊头和编辑版面，研究了 <a href="https://brutus.jp/">BRUTUS</a> 的内容节奏。未使用其品牌、文案、图片或页面代码。
+      </p><p>
+        基于 <a href="https://github.com/hanityx/astro-tone">Astro Tone</a>（MIT），使用
+        Astro、TypeScript、Markdown / MDX、Pagefind、Expressive
+        Code、KaTeX、toc-rail。完整许可证及字体许可保留在源码 LICENSE。
+      </p><h2>字体与图像</h2><p>
+        本地 Pretendard（SIL OFL 1.1）用于西文，Source Code Pro（SIL OFL
+        1.1）用于代码。中文与日文优先使用设备上的系统字体。
+      </p><p>
+        示例摄影来自 Tone 的合规示例素材：Konstantin Olsen / Pexels、Michael Li / Pexels、Mikita Yo
+        / Unsplash。蓝色抽象图为 Tone 提供的 AI 示例素材。具体来源与链接见源码
+        LICENSE；它们不是作者的摄影作品。
+      </p><h2>内容</h2><p>
+        4 篇历史小记迁移自 Sheepkinn
+        原站，保留原文与日期；截图为原文附图。标注「写作示例」的文章供展示排版与写作功能使用，可随时删除。文章与个人创作的权利归各自作者所有。
+      </p>
+    </div>
+  </main>
+</BaseLayout>

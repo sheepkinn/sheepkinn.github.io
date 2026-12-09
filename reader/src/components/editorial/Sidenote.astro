@@ -1,0 +1,8 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'MARGIN NOTE / 旁注' } = Astro.props;
+---
+
+<aside class="sidenote"><strong>{label}</strong><slot /></aside>

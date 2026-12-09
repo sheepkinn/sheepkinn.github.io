@@ -1,0 +1,33 @@
+---
+import { postUrl, dateLabel, archiveUrl, type Post } from '../../lib/posts';
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<ol class="archive-list">
+  {
+    posts.map((post, index) => (
+      <li>
+        <span class="archive-index">{String(index + 1).padStart(2, '0')}</span>
+        <time datetime={post.data.pubDate.toISOString()}>{dateLabel(post.data.pubDate)}</time>
+        <a class="archive-title" href={postUrl(post)}>
+          {post.data.title}
+          {post.data.sample && <small>写作示例</small>}
+        </a>
+        {post.data.category ? (
+          <a class="archive-category" href={archiveUrl('categories', post.data.category)}>
+            {post.data.category}
+          </a>
+        ) : (
+          <span class="archive-category">随笔</span>
+        )}
+        <span class="archive-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </li>
+    ))
+  }
+</ol>
+{posts.length === 0 && <p class="empty-message">这里还没有文章，稍后再来看看。</p>}

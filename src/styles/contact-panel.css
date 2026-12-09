@@ -1,0 +1,180 @@
+@font-face {
+  font-family: "Contact BestTen CRT";
+  src: url("/fonts/BestTen-CRT.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.contact-panel {
+  --contact-surface: #303030;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1440 / 780;
+  overflow: hidden;
+  background: var(--ink);
+  color: white;
+}
+.contact-scene,
+.contact-blocks,
+.contact-card-position {
+  position: absolute;
+  inset: 0;
+}
+.contact-scene {
+  pointer-events: none;
+}
+.contact-word-wall {
+  filter: brightness(0) invert(0.15);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.contact-block-column {
+  position: absolute;
+  left: calc(24px + (100% - 232px) * var(--lane-position));
+  top: 0;
+  width: 184px;
+  height: 100%;
+}
+.contact-block-track,
+.contact-block-cycle {
+  position: absolute;
+  width: 100%;
+  top: 0;
+}
+.contact-block-track {
+  will-change: transform;
+}
+.contact-block-cycle i {
+  position: absolute;
+  display: block;
+  background: var(--contact-surface);
+}
+.contact-card-position {
+  display: grid;
+  place-items: center;
+}
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 359px;
+  height: 487.65625px;
+  padding: 56px 48px;
+  gap: 56px;
+  border-radius: 16px;
+  background: var(--contact-surface);
+  color: white;
+  text-decoration: none;
+  transform: rotate(0deg);
+  transition: transform 850ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.contact-card h2 {
+  flex-shrink: 0;
+  font:
+    400 32px/38.4px "Contact BestTen CRT",
+    monospace;
+  text-align: center;
+  white-space: nowrap;
+}
+.contact-card p {
+  flex: 1;
+  min-height: 0;
+  font:
+    500 15px/24.75px "Zen Kaku Gothic Antique",
+    "Noto Sans SC",
+    sans-serif;
+}
+.contact-card-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  height: 52px;
+  border-radius: 16px;
+  background: white;
+  color: var(--ink);
+  font:
+    700 16px/20px "Zen Kaku Gothic New",
+    "Noto Sans SC",
+    sans-serif;
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact-card:hover {
+    transform: rotate(-14deg);
+  }
+}
+.contact-card:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 8px;
+  transform: rotate(-14deg);
+}
+@media (max-width: 1023px) {
+  .contact-word-wall {
+    left: 5px;
+    width: calc(100% - 10px);
+    height: auto;
+    aspect-ratio: 810 / 948;
+    object-position: center;
+  }
+  .contact-panel {
+    aspect-ratio: auto;
+    height: 620px;
+  }
+  .contact-card {
+    width: 309px;
+    height: 375.25px;
+    padding: 32px;
+    gap: 32px;
+  }
+  .contact-card p {
+    font-size: 14px;
+    line-height: 22.4px;
+  }
+  .contact-card-button {
+    height: 52px;
+  }
+}
+@media (max-width: 767px) {
+  .contact-panel {
+    height: 560px;
+  }
+  .contact-word-wall {
+    height: auto;
+    width: 100%;
+    aspect-ratio: 375 / 780;
+    left: 0;
+  }
+  .contact-card {
+    max-width: calc(100% - 80px);
+  }
+  .contact-block-column {
+    left: calc(-36px + (100% - 112px) * var(--lane-position));
+  }
+  .contact-block-column:nth-child(2),
+  .contact-block-column:nth-child(4),
+  .contact-block-column:nth-child(5),
+  .contact-block-column:nth-child(6),
+  .contact-block-column:nth-child(8) {
+    display: none;
+  }
+  .contact-block-cycle i {
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-card {
+    transition: none;
+  }
+  .contact-card:hover,
+  .contact-card:focus-visible {
+    transform: none;
+  }
+  .contact-block-track {
+    will-change: auto;
+  }
+}

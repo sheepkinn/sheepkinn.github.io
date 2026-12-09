@@ -1,0 +1,26 @@
+---
+interface Props {
+  columns?: 1 | 2;
+  notes?: 'margin' | 'rail' | 'inline';
+  indent?: boolean;
+}
+const { columns = 1, notes = 'margin', indent = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'mag-flow',
+    {
+      'mag-flow--margin': notes === 'margin' && columns === 1,
+      'mag-flow--columns': columns === 2,
+      'mag-flow--rail': notes === 'rail' && columns === 1,
+      'mag-flow--indent': indent,
+    },
+  ]}
+>
+  <slot />
+</div>
+
+<script>
+  import '../../scripts/magazine-notes';
+</script>

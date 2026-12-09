@@ -1,0 +1,22 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  wide?: boolean;
+}
+const { src, alt, caption, wide = true } = Astro.props;
+---
+
+<figure class:list={['editorial-figure', { 'editorial-figure--wide': wide }]}>
+  <Image
+    src={src}
+    alt={alt}
+    widths={[480, 800, 1200]}
+    sizes="(max-width: 800px) 90vw, 900px"
+    format="webp"
+    loading="lazy"
+  />{caption && <figcaption>{caption}</figcaption>}
+</figure>

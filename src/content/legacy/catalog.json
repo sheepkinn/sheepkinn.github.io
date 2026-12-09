@@ -1,0 +1,216 @@
+{
+  "repository": "sheepkinn/sheepkinn.github.io",
+  "revision": "ed6b7314d7680fec0871b4ead334e440626a1d61",
+  "posts": [
+    {
+      "slug": "post-4",
+      "title": "12 月 10 日小记",
+      "date": "2025-12-10",
+      "tags": [
+        "i3",
+        "Linux",
+        "日常"
+      ],
+      "summary": "今日网站更新了个 icon，不会出现“反色的女孩”了。",
+      "sourceUrl": "https://github.com/sheepkinn/sheepkinn.github.io/blob/ed6b7314d7680fec0871b4ead334e440626a1d61/assets/posts/post-4.md"
+    },
+    {
+      "slug": "post-3",
+      "title": "12 月 4 日小记",
+      "date": "2025-12-05",
+      "tags": [
+        "Website",
+        "Ventoy",
+        "Arch Linux"
+      ],
+      "summary": "先总结一下网站更新。今天针对博客界面，增加了网页渲染出来的代码块和代码行的边框阴影和代码块内的斑马线。",
+      "sourceUrl": "https://github.com/sheepkinn/sheepkinn.github.io/blob/ed6b7314d7680fec0871b4ead334e440626a1d61/assets/posts/post-3.md"
+    },
+    {
+      "slug": "post-2",
+      "title": "12 月 3 日小记",
+      "date": "2025-12-04",
+      "tags": [
+        "Gemini CLI",
+        "WSL",
+        "npm"
+      ],
+      "summary": "今天上午写了 12 月 2 日的小记，然后今天没有对网站相关的部分做出改动。今天下午主要尝试在 wsl 中下载和配置 gemini-cli。",
+      "sourceUrl": "https://github.com/sheepkinn/sheepkinn.github.io/blob/ed6b7314d7680fec0871b4ead334e440626a1d61/assets/posts/post-2.md"
+    },
+    {
+      "slug": "post-1",
+      "title": "12 月 2 日小记",
+      "date": "2025-12-03",
+      "tags": [
+        "Website",
+        "Neovim",
+        "tmux"
+      ],
+      "summary": "首先，我想先记录一下先前的网站搭建的时间节点。因为我想规范一下 blog 列表，就把之前那几个看起来不像是博客的东西删掉了。",
+      "sourceUrl": "https://github.com/sheepkinn/sheepkinn.github.io/blob/ed6b7314d7680fec0871b4ead334e440626a1d61/assets/posts/post-1.md"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "project-1",
+      "title": "Coin Flip Sheep",
+      "date": "2026-05-25",
+      "tags": [
+        "项目",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "summary": "一个单利与复利的财富点击器。点击硬币推进年份，比较账户增长，并加入排行榜、里程碑与一连串夸张事件。",
+      "links": [
+        {
+          "title": "Live demo ↗",
+          "href": "https://coin.sheepkinn.com/"
+        },
+        {
+          "title": "Source ↗",
+          "href": "https://github.com/sheepkinn/coin-flip-sheep"
+        }
+      ]
+    },
+    {
+      "slug": "project-2",
+      "title": "人格匹配测试",
+      "date": "2026-04-11",
+      "tags": [
+        "项目",
+        "JavaScript",
+        "Local storage",
+        "Quiz"
+      ],
+      "summary": "通过 30 道情景题和权重规则匹配人物结果，展示置信度与 Top 5，并把测试历史保存在本机浏览器中。",
+      "links": [
+        {
+          "title": "Live demo ↗",
+          "href": "https://sheepkinn.github.io/shit_mbti/"
+        },
+        {
+          "title": "Source ↗",
+          "href": "https://github.com/sheepkinn/shit_mbti"
+        }
+      ]
+    },
+    {
+      "slug": "project-3",
+      "title": "Talaria Course",
+      "date": "2025-12-30",
+      "tags": [
+        "项目",
+        "JavaScript",
+        "Userscript",
+        "Automation"
+      ],
+      "summary": "“赫尔墨斯之靴”：一组用于学习的 Tampermonkey 脚本，模拟网页动作，并在正方教务系统页面上做过交互测试。",
+      "links": [
+        {
+          "title": "Source ↗",
+          "href": "https://github.com/sheepkinn/Talaria_course"
+        }
+      ]
+    },
+    {
+      "slug": "project-4",
+      "title": "Sheepkinn.github.io",
+      "date": "2025-11-23",
+      "tags": [
+        "项目",
+        "HTML",
+        "CSS",
+        "GitHub Pages"
+      ],
+      "summary": "这个个人主页本身：项目、博客与个人介绍的静态前端实现，也是持续记录建站过程的地方。",
+      "links": [
+        {
+          "title": "Source ↗",
+          "href": "https://github.com/sheepkinn/sheepkinn.github.io"
+        }
+      ]
+    },
+    {
+      "slug": "project-5",
+      "title": "NBTCA Home",
+      "date": "2024-11-27",
+      "tags": [
+        "项目",
+        "Astro",
+        "CSS",
+        "Fork"
+      ],
+      "summary": "NBTCA 首页项目的个人 fork；上游仓库的 README 提供了 Astro 项目的开发与构建命令。",
+      "links": [
+        {
+          "title": "Website ↗",
+          "href": "https://nbtca.space/"
+        },
+        {
+          "title": "Fork ↗",
+          "href": "https://github.com/sheepkinn/Home"
+        }
+      ]
+    },
+    {
+      "slug": "project-6",
+      "title": "Dev 101",
+      "date": "2024-11-16",
+      "tags": [
+        "项目",
+        "Learning",
+        "NBTCA",
+        "Fork"
+      ],
+      "summary": "加入 NBTCA 开发团队第一天留下的学习仓库，记录“一切刚开始，还有很多东西要学”的起点。",
+      "links": [
+        {
+          "title": "Repository ↗",
+          "href": "https://github.com/sheepkinn/dev101"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "intro": "你好，我是 Sheepkinn。这个名字来自英语里的 sheep 与日语里的“菌（きん）”。",
+    "description": "我是一名热衷于新技术的爱好者，兴趣大于一切！这个主页用来整理公开项目，也记录我学习工具、搭建网站和解决问题的过程。",
+    "explorations": [
+      {
+        "title": "Web experiments",
+        "description": "用 HTML、CSS 和 JavaScript 做小型互动页面，把想法尽快放进真实浏览器里。"
+      },
+      {
+        "title": "Linux & terminal",
+        "description": "在 WSL 与 Arch 环境中折腾 Neovim、tmux、i3、输入法和命令行工具。"
+      },
+      {
+        "title": "Automation",
+        "description": "通过 userscript 与浏览器交互实验，理解网页结构、状态和自动化动作。"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "Nov 2024",
+        "title": "Starting on GitHub",
+        "description": "创建 Sheepkinn 账号，从 dev101 与 NBTCA 首页 fork 开始接触公开协作仓库。"
+      },
+      {
+        "date": "Dec 2025",
+        "title": "Building and writing",
+        "description": "从零搭建个人主页，加入动效、Markdown、代码块与 Mermaid，并写下四篇学习小记。"
+      },
+      {
+        "date": "Apr–May 2026",
+        "title": "Interactive projects",
+        "description": "发布人格匹配测试和财富硬币，用原生前端实现题目权重、浏览器历史与互动状态。"
+      },
+      {
+        "date": "Jul 2026",
+        "title": "A new home",
+        "description": "把 Havi 的极简作品集语言迁移成纯前端站点，并整理此前散落的项目与文章。"
+      }
+    ]
+  }
+}

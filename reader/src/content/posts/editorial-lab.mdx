@@ -1,0 +1,100 @@
+---
+title: "在日常里，重新发现观看的尺度"
+description: "从一面玻璃、一段文字，到一个自己的空间。试着放慢一点，看见那些习以为常的细节。"
+pubDate: "2026-11-15"
+heroImage: "../../assets/tone-sample-glass-grid.jpg"
+coverAlt: "浅蓝天空下，玻璃建筑表面的三角形结构"
+coverCaption: "示例摄影：Michael Li / Pexels，经 Astro Tone 提供。"
+category: "设计"
+tags: ["观察", "写作", "排版"]
+series: "写作与版面实验"
+homeFeatured: true
+editorialWeight: 95
+editorialLayout: "image"
+sample: true
+draft: true
+---
+
+import FullWidthImage from '../../components/editorial/FullWidthImage.astro';
+import ImageGrid from '../../components/editorial/ImageGrid.astro';
+import PullQuote from '../../components/editorial/PullQuote.astro';
+import Sidenote from '../../components/editorial/Sidenote.astro';
+import ChapterBreak from '../../components/editorial/ChapterBreak.astro';
+import ArticleInfo from '../../components/editorial/ArticleInfo.astro';
+import building from '../../assets/tone-sample-glass-building.jpg';
+import grid from '../../assets/tone-sample-glass-grid.jpg';
+import blue from '../../assets/tone-sample-blue-architecture.jpg';
+
+有时候，改变观看的距离，就能重新认识一个熟悉的事物。远处是一栋建筑，走近了是一面玻璃，再近一点，是天空与街道在表面缓缓移动的倒影。
+
+这篇文章是一份可以直接参考的编辑式写作示例：普通文字使用 Markdown，图组、引言和旁注则通过小组件自然地穿插其中。
+
+## 01 / 先看见，再定义
+
+我们习惯很快地给事物命名。看到一栋楼，就说是“建筑”；看到一个网页，就说是“设计”。名字帮助理解，也可能让观察提前结束。
+
+试着多停留一会儿。光线从哪边照过来？结构为什么在这里转折？文字之间的空白，究竟是空的，还是在组织阅读？
+
+<PullQuote attribution="别册 · 版面实验">
+  <p>好的留白，并不是没有内容。<br/>它让内容，有了被认真看见的机会。</p>
+</PullQuote>
+
+### 留意那些不显眼的部分
+
+一个页面的性格不只来自标题。日期的排列、图注与图片的距离、长段落之后的一次停顿，都会慢慢积累成读者的感受。
+
+中文、English 与日本語混排时，字体的高度和标点节奏也需要照顾。比如「余白」这个词，在不同语言里拥有相近的意思，却又各有语气。
+
+<Sidenote label="MARGIN NOTE / 关于这份示例">
+  图像沿用 Astro Tone 提供的示例摄影。这里讨论观看与排版，没有把素材描述成作者亲历的旅行或个人作品。
+</Sidenote>
+
+<FullWidthImage src={building} alt="城市建筑外立面反射的天空与光线" caption="Konstantin Olsen / Pexels。宽幅图像暂时打破正文边界，随后回到阅读栏。" />
+
+## 02 / 图像之间，也有句读
+
+两张图片并排时，我们会本能地寻找它们的关系。相似的颜色、不同的尺度，或是相反的方向，都能成为一种叙事。
+
+<ImageGrid images={[{src: grid, alt: '玻璃建筑的三角网格'}, {src: blue, alt: '蓝色玻璃立面的重复节奏'}]} caption="左：Michael Li / Pexels；右：Mikita Yo / Unsplash。示例图组以统一高度建立比较。" />
+
+<ChapterBreak number="03" title="把秩序写进系统" />
+
+## 03 / 自由，也需要一点约束
+
+好的内容系统应该让普通文章足够轻松，也为特殊文章保留空间。只填写标题、摘要和日期，就能发表；有合适的封面和专题，再逐步补充。
+
+```yaml title="一篇文章的最小信息"
+---
+title: "一个新的观察"
+description: "把今天值得记住的一点事情写下来。"
+pubDate: "2026-11-15"
+---
+```
+
+| 内容 | 日常写作 | 特别策划 |
+| :--- | :--- | :--- |
+| 格式 | Markdown | MDX |
+| 排版 | 自动完成 | 可插入编辑组件 |
+| 封面 | 可选 | 可选 |
+| 首页 | 自动进入最新列表 | 可加推荐与权重 |
+
+### 代码与数学，同样属于阅读
+
+表达方式应服务内容。代码需要清晰的对比与可复制性，表格需要在小屏上独立滚动，数学符号则应与正文保持适当距离。
+
+行内公式 $E = mc^2$ 可以直接写在段落中。独立公式同样支持：
+
+$$
+S_n = \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+
+<blockquote><p>不必一次把一切都准备好。先写下第一篇，系统会陪着内容一起生长。</p></blockquote>
+
+## 04 / 保留未完成的空间
+
+一本个人杂志的价值，不是永远看起来完整，而是愿意持续更新。可以写一篇很短的记录，也可以把同一个问题放进一个专题，慢慢回答。
+
+阅读的最后，不妨留一点空白。让想法可以在页面之外继续。
+
+<ArticleInfo title="这篇示例展示了什么" items={[{label: '内容格式', value: 'MDX + Astro Content Collections'}, {label: '编辑组件', value: '宽幅图、图组、引言、旁注、章节分隔、信息面板'}, {label: '素材许可', value: '摄影来源及许可证保留于 LICENSE'}, {label: '使用方式', value: '复制本文件开始写作，或随时删除此示例'}]} />
+

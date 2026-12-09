@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveList from '../../components/editorial/ArchiveList.astro';
+import { publishedPosts, taxonomyValues, belongsTo } from '../../lib/posts';
+import { withBase } from '../../utils/paths';
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return (['categories', 'tags', 'series'] as const).flatMap((kind) =>
+    taxonomyValues(posts, kind).map((value) => ({
+      params: { kind, value },
+      props: { kind, value },
+    }))
+  );
+}
+const { kind, value } = Astro.props as { kind: 'categories' | 'tags' | 'series'; value: string };
+const posts = (await publishedPosts()).filter((post) => belongsTo(post, kind, value));
+const labels = { categories: '栏目', tags: '标签', series: '专题' };
+---
+
+<BaseLayout title={value} description={`${labels[kind]}「${value}」的全部文章。`}>
+  <main id="main-content" class="page-main shell">
+    <header class="page-masthead">
+      <a class="eyebrow" href={withBase(`/${kind}/`)}>← {labels[kind]}索引</a><h1>
+        {kind === 'tags' && '# '}{value}
+      </h1><p>{posts.length} 篇记录，值得慢慢读。</p>
+    </header>
+    <ArchiveList posts={posts} />
+  </main>
+</BaseLayout>

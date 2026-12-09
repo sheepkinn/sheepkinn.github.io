@@ -1,0 +1,36 @@
+:root {
+  --desktop-page-zoom: 0.75;
+  --editorial-max-width: 1830px;
+  --editorial-gutter: 20px;
+  --editorial-ideal-width: calc(100% - 2 * var(--editorial-gutter));
+}
+
+/* Intro locking and short detail pages must not change the page's width. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* One content boundary for every homepage section. */
+.editorial-wrapper,
+.reference-wrapper {
+  width: var(--editorial-ideal-width);
+  max-width: min(calc(100% - 2 * var(--editorial-gutter)), var(--editorial-max-width));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  :root {
+    /* Reference desktop wrapper: 1330px of a 1440px layout, capped at 1830px.
+       Percentage sizing also preserves the boundary at the default 75% zoom. */
+    --editorial-ideal-width: calc(1330 / 1440 * 100%);
+    --editorial-gutter: 36px;
+  }
+}
+
+/* CSS zoom participates in layout, preserving scrolling and fixed navigation.
+   Browser zoom and touch pinch zoom remain available to the reader. */
+@media (min-width: 1024px) {
+  html {
+    zoom: var(--desktop-page-zoom);
+  }
+}

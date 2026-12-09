@@ -1,0 +1,589 @@
+.mag-main {
+  --mag-edge: clamp(1.25rem, 4vw, 4rem);
+  --mag-serif: 'Noto Serif SC', 'Songti SC', SimSun, 'Noto Serif CJK SC', Georgia, serif;
+  --mag-gutter: clamp(1rem, 2.8vw, 2.75rem);
+  --mag-section-space: clamp(2.65rem, 5.25cqi, 5.5rem);
+
+  max-width: none;
+  width: 100%;
+  padding: 0 0 var(--mag-section-space);
+}
+
+.mag-article {
+  container: magazine / inline-size;
+}
+
+.mag-header,
+.mag-body,
+.mag-end {
+  --mag-measure: min(100cqi - 2 * var(--mag-edge), 64rem);
+  --mag-note-width: 0px;
+  --mag-note-gap: 0px;
+
+  display: grid;
+  grid-template-columns:
+    [bleed-start] minmax(var(--mag-edge), 1fr)
+    [text-start copy-start] min(
+      var(--mag-measure) - var(--mag-note-width) - var(--mag-note-gap),
+      100% - 2 * var(--mag-edge) - var(--mag-note-width) - var(--mag-note-gap)
+    )
+    [copy-end] var(--mag-note-gap)
+    [notes-start] var(--mag-note-width)
+    [notes-end text-end] minmax(var(--mag-edge), 1fr)
+    [bleed-end];
+}
+
+@container magazine (width >= 64rem) {
+  .mag-header,
+  .mag-body,
+  .mag-end {
+    --mag-note-width: clamp(13rem, 22.5cqi, 19.5rem);
+    --mag-note-gap: clamp(1.4rem, 2.05cqi, 2rem);
+  }
+}
+
+.mag-header > *,
+.mag-end > * {
+  grid-column: text;
+  min-width: 0;
+}
+
+.mag-header {
+  --mag-cover-ratio: 5 / 4;
+
+  padding-top: clamp(2rem, 4.5cqi, 4.5rem);
+  margin-bottom: clamp(2rem, 3.8cqi, 3.75rem);
+}
+
+.mag-header > :is(.mag-headline, .mag-cover) {
+  grid-column: bleed;
+  width: min(88rem, 100% - 2 * var(--mag-edge));
+  justify-self: center;
+}
+
+.mag-headline {
+  margin: 0 0 clamp(0.9rem, 1.6cqi, 1.5rem);
+  font: 700 clamp(1.9rem, 3.45cqi, 3.3rem) / 1.25 var(--mag-serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.mag-header > .mag-cover {
+  margin: 0;
+}
+
+.mag-introduction {
+  margin-top: clamp(1.5rem, 2.7cqi, 2.75rem);
+}
+
+.mag-deck {
+  max-width: 38em;
+  margin: 0 0 clamp(1rem, 1.8cqi, 1.6rem);
+  color: var(--ink);
+  font: 400 clamp(1.125rem, 1rem + 0.45cqi, 1.45rem) / 1.65 var(--font-sans);
+}
+
+.mag-byline {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.35rem;
+  font: 650 1.05rem / 1.6 var(--font-sans);
+}
+
+.mag-byline img {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mag-dateline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--muted);
+  font: 400 0.95rem / 1.65 var(--font-sans);
+}
+
+@container magazine (width >= 42rem) {
+  .mag-header {
+    --mag-cover-ratio: 2.15 / 1;
+  }
+}
+
+.mag-body {
+  --mag-paragraph-gap: clamp(0.78em, 0.62em + 0.55cqi, 1.03em);
+
+  row-gap: var(--mag-section-space);
+  font-family: var(--mag-serif);
+  font-size: clamp(1.0625rem, 0.99rem + 0.22cqi, 1.19rem);
+  line-height: clamp(1.73em, 1.62em + 0.37cqi, 1.89em);
+  letter-spacing: clamp(0.008em, 0.002em + 0.032cqi, 0.027em);
+  line-break: strict;
+}
+
+.mag-body > * {
+  grid-column: copy;
+  min-width: 0;
+  margin: 0;
+}
+
+.mag-flow {
+  /* One formatting context keeps figures and their notes inside this grid row. */
+  display: flow-root;
+}
+
+.mag-article:has(.mag-note[data-animating]) {
+  overflow-anchor: none;
+}
+
+.mag-flow > :first-child,
+.mag-split-copy > :first-child {
+  margin-top: 0;
+}
+
+.mag-flow > :last-child,
+.mag-split-copy > :last-child {
+  margin-bottom: 0;
+}
+
+.mag-body p {
+  margin-block: 0 var(--mag-paragraph-gap);
+}
+
+.mag-flow--indent > p {
+  text-indent: 2em;
+}
+
+.mag-flow h2,
+.mag-split h2,
+.mag-section-intro h2 {
+  margin: 0 0 0.8em;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.mag-flow h3 {
+  font-size: 1.2em;
+}
+
+.mag-body :is(h2, h3, h4, [id]) {
+  scroll-margin-block: 2rem;
+}
+
+.mag-body .heading-anchor {
+  display: none;
+}
+
+.mag-body a:not(.mag-note-ref, .mag-note-back) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mag-body pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.mag-body img,
+.mag-cover img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.mag-figure img {
+  width: 100%;
+  aspect-ratio: var(--mag-ratio, auto);
+  object-fit: cover;
+  object-position: var(--mag-position, center);
+  background: var(--wash);
+}
+
+.mag-body figcaption,
+.mag-cover figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font: 400 0.79rem / 1.65 var(--font-sans);
+  letter-spacing: 0.02em;
+}
+
+.mag-figure figcaption small {
+  display: block;
+  margin-top: 0.12rem;
+  color: inherit;
+  font-size: 0.9em;
+  font-style: italic;
+  font-synthesis: style;
+}
+
+.mag-body :is(.mag-wide, .mag-split, .mag-pair) {
+  grid-column: text;
+}
+
+.mag-body .mag-bleed {
+  grid-column: bleed;
+}
+
+:is(.mag-bleed, figure.mag-wide) > figcaption,
+.mag-wide--continuation > .mag-figure figcaption {
+  width: min(100%, var(--mag-measure), 100cqi - 2 * var(--mag-edge));
+  margin-inline: auto;
+}
+
+.mag-flow > :is(.mag-float, .mag-margin) {
+  width: min(100%, 30rem);
+  margin: 0 0 1.15em;
+}
+
+.mag-flow > :is(.mag-float--small, .mag-margin) {
+  width: min(100%, 12rem);
+}
+
+@container magazine (width >= 38rem) {
+  .mag-flow:not(.mag-flow--columns) > .mag-float {
+    --mag-wrap-gap: clamp(1rem, 2cqi, 1.75rem);
+
+    width: clamp(10rem, 30%, 19rem);
+    margin-top: calc((1lh - 1em) / 2);
+    margin-bottom: var(--mag-paragraph-gap);
+  }
+
+  .mag-flow:not(.mag-flow--columns) > .mag-float--small {
+    width: clamp(7.5rem, 14cqi, 10.5rem);
+  }
+
+  .mag-flow:not(.mag-flow--columns) > .mag-margin {
+    --mag-wrap-gap: clamp(1rem, 2cqi, 1.75rem);
+
+    width: clamp(7.5rem, 16cqi, 12rem);
+  }
+
+  .mag-flow:not(.mag-flow--columns) > :is(.mag-float--left, .mag-margin--left) {
+    float: left;
+    clear: left;
+    margin-right: var(--mag-wrap-gap);
+  }
+
+  .mag-flow:not(.mag-flow--columns) > :is(.mag-float--right, .mag-margin--right) {
+    float: right;
+    clear: right;
+    margin-left: var(--mag-wrap-gap);
+  }
+}
+
+.mag-wide--continuation > .mag-figure {
+  margin: 0;
+}
+
+.mag-wide-copy {
+  width: 100%;
+  max-width: min(100%, var(--mag-measure), 100cqi - 2 * var(--mag-edge));
+  margin-inline: auto;
+  margin-top: 1.4rem;
+}
+
+.mag-wide-copy p:where(:last-child) {
+  margin-bottom: 0;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @container magazine (width >= 64rem) {
+    .mag-wide--continuation {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-template-rows: auto auto;
+      row-gap: 0.8rem;
+    }
+
+    .mag-wide--continuation > .mag-figure {
+      display: grid;
+      grid-column: text;
+      grid-row: 1 / 3;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+    }
+
+    .mag-wide--continuation > .mag-figure img {
+      grid-column: text;
+      grid-row: 1;
+    }
+
+    .mag-wide--continuation > .mag-figure figcaption {
+      grid-column: notes;
+      grid-row: 2;
+      align-self: start;
+      width: auto;
+      margin: 0;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .mag-wide-copy {
+      grid-column: copy;
+      grid-row: 2;
+      max-width: none;
+      margin-top: 0;
+    }
+  }
+}
+
+@container magazine (width >= 45rem) {
+  .mag-flow > p,
+  .mag-wide-copy p,
+  .mag-split-copy p {
+    text-align: justify;
+  }
+
+  .mag-pair-grid,
+  .mag-split {
+    display: grid;
+    gap: var(--mag-gutter);
+  }
+
+  .mag-pair-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .mag-pair--left .mag-pair-grid {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  }
+
+  .mag-pair--right .mag-pair-grid {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+
+  .mag-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .mag-split--right .mag-split-media {
+    grid-area: 1 / 2;
+  }
+
+  .mag-split--right .mag-split-copy {
+    grid-area: 1 / 1;
+  }
+
+  .mag-flow--columns {
+    column-count: 2;
+    column-gap: var(--mag-gutter);
+  }
+}
+
+.mag-pair-grid > figure,
+.mag-split-media > figure {
+  margin: 0;
+}
+
+@container magazine (width < 45rem) {
+  .mag-pair-grid > * + *,
+  .mag-split-media {
+    margin-bottom: 0;
+    margin-top: var(--mag-gutter);
+  }
+
+  .mag-split-copy {
+    margin-top: var(--mag-gutter);
+  }
+}
+
+.mag-source {
+  border-radius: 2px;
+}
+.mag-source.is-lit {
+  background: color-mix(in srgb, var(--vermilion) 18%, var(--paper));
+  outline: 1px solid var(--vermilion);
+}
+.mag-note-ref,
+.mag-note-back {
+  color: var(--vermilion);
+  font: 600 0.76rem / 1 var(--font-sans);
+}
+.mag-note-ref {
+  vertical-align: super;
+  padding-inline: 0.12em;
+  cursor: pointer;
+}
+.mag-note {
+  display: none;
+  text-indent: 0;
+  color: var(--muted);
+  font: 400 clamp(0.84rem, 0.79rem + 0.15cqi, 0.95rem) / 1.65 var(--mag-serif);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.mag-note-inner {
+  display: block;
+  padding-block: 0.55rem;
+}
+.mag-note-rule {
+  display: block;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left center;
+  will-change: transform;
+}
+.mag-note-character,
+.mag-note-back {
+  position: relative;
+  left: 0;
+}
+.mag-note:target,
+.mag-note[data-open] {
+  display: block;
+}
+.mag-flow[data-enhanced] .mag-note:where(:not([data-open])) {
+  display: none;
+}
+
+.mag-flow[data-enhanced]:where(:not([data-side-notes])) .mag-note[data-open] {
+  display: inline;
+  padding-inline: 0.45em;
+}
+
+.mag-flow[data-enhanced]:where(:not([data-side-notes])) .mag-note-inner {
+  display: inline;
+  padding: 0;
+}
+
+.mag-flow[data-enhanced]:where(:not([data-side-notes])) :is(.mag-note-rule, .mag-note-back) {
+  display: none;
+}
+
+.mag-flow[data-enhanced]:where([data-side-notes]) .mag-note:where(:not([data-open])) {
+  display: block;
+  visibility: hidden;
+}
+
+@container magazine (width >= 64rem) {
+  .mag-flow--rail {
+    --note-mode: rail;
+  }
+  .mag-flow--rail > .mag-margin--right {
+    float: right;
+    clear: right;
+    width: var(--mag-note-width);
+    margin-right: calc(-1 * (var(--mag-note-width) + var(--mag-note-gap)));
+    margin-left: var(--mag-note-gap);
+  }
+}
+
+@container magazine (width >= 85rem) {
+  .mag-flow--margin {
+    --note-mode: margin;
+  }
+}
+.mag-flow[data-side-notes] {
+  position: relative;
+  min-height: var(--mag-notes-height, 0);
+}
+.mag-flow[data-side-notes] .mag-note {
+  position: absolute;
+  top: var(--mag-note-top, 0);
+  cursor: pointer;
+  left: calc(100% + var(--mag-note-gap));
+  width: var(--mag-note-width);
+}
+.mag-flow--margin[data-side-notes] .mag-note {
+  width: min(15rem, (100cqi - 100%) / 2 - 3rem);
+  left: calc(100% + 1.5rem);
+}
+.mag-flow--margin[data-side-notes] [data-side='left'] .mag-note {
+  left: auto;
+  right: calc(100% + 1.5rem);
+}
+
+.mag-quote {
+  padding-block: clamp(1.4rem, 3vw, 2.4rem);
+  border-block: 1px solid var(--rule);
+}
+
+.mag-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vermilion);
+  font-size: clamp(1.58rem, 3.6vw, 2.75rem);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.mag-quote blockquote p {
+  margin: 0;
+}
+
+.mag-quote--attributed blockquote,
+.mag-flow blockquote,
+.mag-wide-copy blockquote {
+  color: var(--ink);
+  font: 400 clamp(1.08rem, 0.98rem + 0.5cqi, 1.45rem) / 1.72 var(--mag-serif);
+  font-style: italic;
+  font-synthesis: style;
+  letter-spacing: 0.01em;
+}
+
+.mag-section-intro {
+  border-top: 1px solid var(--ink);
+  padding-top: 1.15rem;
+}
+
+.mag-section-deck {
+  color: var(--muted);
+}
+
+.mag-section-deck p:last-child {
+  margin: 0;
+}
+
+.mag-section-intro + .mag-flow {
+  margin-top: calc(-1 * var(--mag-section-space) + 1.6rem);
+}
+
+.mag-end {
+  margin-top: var(--mag-section-space);
+}
+
+.mag-end > * {
+  padding-top: 1.2rem;
+  margin-block: 0;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media print {
+  .mag-note-ref {
+    display: none;
+  }
+
+  .mag-note {
+    display: block;
+  }
+}
+
+.mag-body > .mag-flow,
+.mag-body > .mag-section-intro,
+.mag-body > .mag-quote {
+  grid-column: text;
+  width: 100%;
+}
+
+.mag-flow > .mag-figure:not(.mag-float, .mag-margin) {
+  margin: var(--mag-paragraph-gap) 0;
+}
+
+@container magazine (width >= 64rem) {
+  .mag-body > .mag-flow--rail:has(.mag-sidenote, .mag-margin--right) {
+    grid-column: copy;
+    width: 100%;
+  }
+}

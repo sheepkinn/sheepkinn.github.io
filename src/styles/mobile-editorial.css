@@ -1,0 +1,248 @@
+/* Mobile edition at the requested 75% presentation size. Desktop rules stay in
+   page-layout.css. Values here describe the unscaled reference composition. */
+@media (max-width: 767px) {
+  :root {
+    --mobile-page-zoom: 0.75;
+    --editorial-ideal-width: 87.2%;
+    --editorial-gutter: 28px;
+    --mobile-heading-size: calc(27.52px + 7.637333vw);
+  }
+
+  html {
+    zoom: var(--mobile-page-zoom);
+  }
+
+  header > .editorial-wrapper {
+    height: 60px;
+  }
+
+  .hero-layout {
+    padding-top: 44px;
+    padding-bottom: 70px;
+  }
+
+  .hero-frame {
+    margin-inline: 15px;
+  }
+
+  .hero-poster {
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 8px;
+  }
+
+  .hero-caption {
+    inset-inline: 16px;
+    bottom: 20px;
+    gap: 15px;
+  }
+
+  .hero-caption h1 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .hero-caption p {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  /* Preserve usable touch targets after scaling. */
+  .hero-caption button,
+  .latest-pagination button {
+    width: 60px;
+    height: 60px;
+  }
+
+  #latest,
+  #artworks,
+  #stories,
+  #movie {
+    padding-block: 60px;
+  }
+
+  #artworks,
+  #stories,
+  #movie {
+    padding-bottom: 70px;
+  }
+
+  .section-title,
+  .reference-heading .section-title {
+    font-size: var(--mobile-heading-size);
+    line-height: 1;
+  }
+
+  main .editorial-wrapper > .border-b,
+  .reference-heading > .border-b {
+    padding-bottom: 20px;
+  }
+
+  main .editorial-wrapper > .border-b > p,
+  .reference-heading p {
+    margin-top: 0;
+    font-size: 13px;
+    line-height: 14px;
+    letter-spacing: 0;
+  }
+
+  #latest .editorial-wrapper > .grid,
+  .fashion-layout,
+  .movie-layout {
+    margin-top: 30px;
+    gap: 20px;
+  }
+
+  .latest-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 15px;
+  }
+
+  .latest-story {
+    grid-template-columns: 97px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .latest-story h3,
+  .fashion-small-title,
+  .movie-secondary h3,
+  .reference-teaser h3 {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .latest-story > .aspect-square,
+  .movie-layout .aspect-video {
+    border-radius: 4px;
+  }
+
+  .category-meta {
+    margin-top: 5px;
+    gap: 8px;
+    font-size: 10px;
+    line-height: 15px;
+    letter-spacing: 0;
+    flex-wrap: wrap;
+  }
+
+  .latest-pagination {
+    margin-top: 24px;
+    gap: 30px;
+    font-size: 13px;
+  }
+
+  .fashion-main-image {
+    position: relative;
+    left: 50%;
+    translate: -50% 0;
+    width: calc(100vw / var(--mobile-page-zoom));
+    margin-inline: 0;
+  }
+
+  .fashion-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fashion-layout > article {
+    min-width: 0;
+  }
+
+  .fashion-layout > article > :last-child {
+    padding: 10px 6px 0;
+  }
+
+  .fashion-layout > article h3,
+  .movie-layout > article h3 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .fashion-secondary {
+    gap: 15px;
+  }
+
+  .fashion-small-story > :last-child {
+    padding: 10px 6px 0;
+  }
+
+  .fashion-more,
+  .reference-more {
+    min-height: 60px;
+    padding: 18px 28px;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .fashion-more {
+    margin-top: 32px;
+  }
+
+  .movie-layout > article h3 {
+    margin-top: 10px;
+    padding-inline: 6px;
+  }
+
+  .movie-layout p {
+    font-size: 10px;
+    line-height: 15px;
+    margin-top: 5px;
+  }
+
+  .movie-secondary {
+    gap: 15px;
+  }
+
+  .movie-secondary > article {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .movie-secondary .aspect-video > span {
+    width: 36px;
+    height: 36px;
+  }
+
+  .reference-heading {
+    padding-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  .recommend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 15px;
+  }
+
+  .recommend-grid.is-collapsed > .reference-teaser:nth-child(n + 5) {
+    display: none;
+  }
+
+  .recommend-grid:has(> .reference-teaser:nth-child(5)) + .recommend-expander {
+    display: flex;
+  }
+
+  .recommend-expander {
+    margin-top: 30px;
+  }
+
+  .reference-teaser-meta {
+    font-size: 10px;
+    line-height: 15px;
+    margin-top: 5px;
+  }
+
+  .magazine-panel {
+    padding: 60px 14px;
+  }
+
+  .magazine-small-cover {
+    max-width: 114px;
+  }
+
+  .magazine-backissue-grid {
+    gap: 20px;
+  }
+
+  .reference-special {
+    padding-bottom: 60px;
+  }
+}

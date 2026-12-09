@@ -1,0 +1,305 @@
+/* BRUTUS reference units participate in the existing 75% page presentation. */
+.hero-masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--entrance-ink, #22211f);
+}
+.hero-winter-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--entrance-ink, #22211f);
+}
+.hero-ink-pattern {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+.hero-ink-pattern stop {
+  transition: stop-color 1100ms ease;
+}
+.winter-ink-deep {
+  stop-color: color-mix(in oklab, var(--poster-tint) 45%, #817b70);
+}
+.winter-ink-theme {
+  stop-color: color-mix(in oklab, var(--poster-tint) 65%, #d0c9ba);
+}
+.winter-ink-warm {
+  stop-color: color-mix(in oklab, var(--poster-tint) 55%, #ccb58f);
+}
+.winter-ink-cool {
+  stop-color: color-mix(in oklab, var(--poster-tint) 55%, #96b3be);
+}
+.hero-layout {
+  position: relative;
+  overflow: hidden;
+  padding: 50px 50px 110px;
+}
+.hero-frame {
+  position: relative;
+  margin: 0;
+  clip-path: none;
+}
+.hero-poster {
+  position: relative;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--poster-tint) 17%, #eeefe9);
+  isolation: isolate;
+}
+@supports (corner-shape: squircle) {
+  .hero-poster {
+    corner-shape: squircle;
+    border-radius: 48px;
+  }
+}
+.hero-poster-image {
+  --hero-image-focus: var(--hero-image-position, center);
+  --hero-image-scale: var(--hero-image-zoom, none);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--hero-image-fit, cover);
+  object-position: var(--hero-image-focus);
+  transform-origin: var(--hero-image-focus);
+  scale: var(--hero-image-scale);
+  opacity: 0;
+  transition: opacity 1000ms ease;
+}
+.hero-poster-image.is-active {
+  opacity: 1;
+}
+.hero-caption-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(20 22 21 / 58%), transparent 48%);
+  pointer-events: none;
+}
+.hero-caption {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  bottom: 114px;
+  display: flex;
+  align-items: start;
+  gap: 25px;
+  color: #f6f4ed;
+  text-decoration: none;
+}
+.hero-caption-cover {
+  display: block;
+  flex: none;
+  width: 124px;
+  height: 166px;
+  object-fit: cover;
+}
+.hero-caption-meta {
+  max-width: 610px;
+  min-width: 0;
+}
+.hero-caption p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.hero-caption h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.hero-caption:hover h1 {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.hero-caption:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+.hero-controls {
+  position: absolute;
+  left: 44px;
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #f6f4ed;
+}
+.hero-controls button {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+.hero-controls button::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background-color 200ms;
+}
+.hero-controls button:hover::before {
+  background: rgb(246 244 237 / 15%);
+}
+.hero-controls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+.hero-controls button svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.7;
+}
+.hero-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hero-indicator > span:not(.hero-indicator-track) {
+  width: 20px;
+}
+.hero-indicator > span:last-child {
+  opacity: 0.65;
+}
+.hero-indicator-track {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 2px;
+  background: rgb(246 244 237 / 35%);
+  border-radius: 1px;
+}
+.hero-indicator-track i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transition: width 250ms;
+}
+.hero-autoplay-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: #f6f4ed;
+}
+.hero-brand {
+  position: absolute;
+  top: 5px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.hero-wordmark {
+  display: block;
+  width: min(6.5em, 94%);
+  height: auto;
+  filter: drop-shadow(0 2px 5px rgb(23 22 20 / 55%));
+}
+@font-face {
+  font-family: "Hero Archivo Black";
+  src: url("/intro/ArchivoBlack.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}
+@media (max-width: 767px) {
+  .hero-wordmark {
+    width: min(6.1em, 94%);
+  }
+}
+@media (max-width: 1023px) {
+  .hero-poster-image {
+    --hero-image-focus: var(--hero-image-mobile-position, var(--hero-image-position, center));
+    --hero-image-scale: var(--hero-image-mobile-zoom, var(--hero-image-zoom, none));
+  }
+  .hero-layout {
+    padding: 44px 15px 70px;
+  }
+  .hero-brand {
+    top: 16px;
+  }
+  .hero-poster {
+    aspect-ratio: 9 / 16;
+    border-radius: 24px;
+  }
+  @supports (corner-shape: squircle) {
+    .hero-poster {
+      border-radius: 38px;
+    }
+  }
+  .hero-caption {
+    left: 25px;
+    right: 25px;
+    bottom: 201px;
+    gap: 14px;
+  }
+  .hero-caption-cover {
+    width: 72px;
+    height: 104px;
+  }
+  .hero-caption-meta {
+    max-width: 357px;
+  }
+  .hero-caption p {
+    font-size: 14px;
+  }
+  .hero-caption h1 {
+    font-size: 20px;
+  }
+  .hero-controls {
+    left: 25px;
+    bottom: 135px;
+    gap: 5px;
+  }
+  .hero-controls button {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+  }
+  .hero-controls button::before {
+    inset: 0;
+  }
+  .hero-controls button::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+  }
+}
+@media (max-width: 359px) {
+  .hero-caption {
+    left: 20px;
+    right: 20px;
+  }
+  .hero-controls {
+    left: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ink-pattern stop,
+  .hero-poster-image,
+  .hero-indicator-track i {
+    transition: none;
+  }
+  .hero-autoplay-progress {
+    animation: none;
+  }
+}

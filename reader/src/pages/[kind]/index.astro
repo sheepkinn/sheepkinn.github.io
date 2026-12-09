@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { publishedPosts, taxonomyValues, belongsTo, archiveUrl, postUrl } from '../../lib/posts';
+import { editorial } from '../../config/editorial';
+export function getStaticPaths() {
+  return ['categories', 'tags', 'series'].map((kind) => ({ params: { kind } }));
+}
+const kind = Astro.params.kind as 'categories' | 'tags' | 'series';
+const posts = await publishedPosts();
+const values = taxonomyValues(posts, kind);
+const labels = {
+  categories: ['栏目', 'BY CATEGORY', '不同的入口，同一份好奇心。'],
+  tags: ['标签索引', 'THE INDEX', '从一个词出发，找到彼此相连的想法。'],
+  series: ['专题', 'SPECIAL ISSUES', '让零散的观察，长成一个完整的故事。'],
+};
+const [title, english, description] = labels[kind];
+---
+
+<BaseLayout title={title} description={description}>
+  <main id="main-content" class="page-main shell">
+    <header class="page-masthead">
+      <span class="eyebrow">{english}</span><h1>
+        {title}<span class="masthead-count"> / {values.length}</span>
+      </h1><p>{description}</p>
+    </header>
+    {
+      kind === 'tags' ? (
+        <nav class="taxonomy-chips" aria-label="全部标签">
+          {values.map((value) => (
+            <a href={archiveUrl(kind, value)}>
+              # {value} <small>({posts.filter((p) => belongsTo(p, kind, value)).length})</small>
+            </a>
+          ))}
+        </nav>
+      ) : (
+        <div class="taxonomy-grid">
+          {values.map((value) => {
+            const entries = posts.filter((p) => belongsTo(p, kind, value));
+            const info =
+              kind === 'series' ? editorial.series.find((s) => s.name === value) : undefined;
+            return (
+              <section class="taxonomy-item">
+                <span class="eyebrow">{String(entries.length).padStart(2, '0')} ARTICLES</span>
+                <h2>
+                  <a href={archiveUrl(kind, value)}>{value} ↗</a>
+                </h2>
+                {info && <p>{info.description}</p>}
+                {entries.slice(0, 3).map((post) => (
+                  <a href={postUrl(post)}>{post.data.title} →</a>
+                ))}
+              </section>
+            );
+          })}
+        </div>
+      )
+    }
+    {
+      values.length === 0 && (
+        <p class="empty-message">这里还没有内容。新文章发布后会自动出现在这里。</p>
+      )
+    }
+  </main>
+</BaseLayout>

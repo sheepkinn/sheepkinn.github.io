@@ -1,0 +1,110 @@
+/* A poster scales with the page width, including when the browser is zoomed out.
+   Keep the existing taller composition on phones. */
+.hero-stencil-wordmark {
+  display: block;
+  flex: none;
+  width: 6.5em;
+  max-width: calc(100% - 32px);
+  height: 1.1375em;
+}
+
+.hero-stencil-wordmark > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 767px) {
+  .hero-stencil-wordmark {
+    width: 6.1em;
+  }
+}
+
+.hero-poster {
+  height: clamp(520px, 78svh, 800px);
+}
+
+@media (min-width: 768px) {
+  .hero-poster {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* The lead grows into the available space; the supporting column stays compact. */
+.fashion-layout {
+  display: grid;
+  gap: 28px;
+}
+
+.fashion-main-image {
+  aspect-ratio: 1;
+}
+
+.fashion-sidebar {
+  min-width: 0;
+}
+
+.fashion-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fashion-small-story {
+  min-width: 0;
+}
+
+.fashion-small-story > :last-child {
+  padding: 12px 4px 0;
+}
+
+.fashion-small-title {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.fashion-more {
+  width: min(100%, 320px);
+  margin: 28px auto 0;
+}
+
+@media (max-width: 767px) {
+  .fashion-main-image {
+    margin-inline: calc(-1 * var(--editorial-gutter));
+    border-radius: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fashion-layout {
+    grid-template-columns: minmax(0, 1fr) min(42%, 538px);
+    align-items: start;
+    gap: clamp(32px, 4.31vw, 62px);
+  }
+
+  .fashion-secondary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .fashion-small-story {
+    display: grid;
+    grid-template-columns: minmax(0, 286fr) minmax(0, 229fr);
+    align-items: center;
+    gap: 23px;
+  }
+
+  .fashion-small-story > :last-child {
+    padding: 0 10px;
+  }
+
+  .fashion-small-title {
+    font-size: 17px;
+  }
+
+  .fashion-more {
+    width: min(100%, 286px);
+    margin-left: 0;
+  }
+}

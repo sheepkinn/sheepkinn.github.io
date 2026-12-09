@@ -1,0 +1,27 @@
+---
+interface Props {
+  number: number;
+  id?: string;
+  term?: string;
+}
+const { number, id = `mag-note-${number}`, term } = Astro.props;
+---
+
+<span class="mag-sidenote"
+  ><span class="mag-source"
+    ><slot name="source">{term}</slot><a
+      class="mag-note-ref"
+      id={`${id}-ref`}
+      href={`#${id}`}
+      aria-controls={id}
+      aria-label={`旁注 ${number}${term ? '，' + term : ''}`}>{number}</a
+    ></span
+  ><span class="mag-note" id={id} role="note" aria-label={`旁注 ${number}`}
+    ><span class="mag-note-rule" aria-hidden="true"></span><span class="mag-note-inner"
+      ><a class="mag-note-back" href={`#${id}-ref`} aria-label={`定位旁注 ${number} 的原文`}
+        >{number} ↩</a
+      >
+      <span class="mag-note-copy"><slot /></span></span
+    ></span
+  ></span
+>

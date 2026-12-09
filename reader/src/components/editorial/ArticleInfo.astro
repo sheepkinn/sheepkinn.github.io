@@ -1,0 +1,22 @@
+---
+interface Props {
+  title?: string;
+  items: { label: string; value: string }[];
+}
+const { title = '文章信息', items } = Astro.props;
+---
+
+<aside class="article-info">
+  <h3>{title}</h3><dl>
+    {
+      items.map((item) => (
+        <>
+          <>
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </>
+        </>
+      ))
+    }
+  </dl>
+</aside>

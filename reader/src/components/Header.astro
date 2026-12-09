@@ -1,0 +1,84 @@
+---
+import config from '../../astro-theme-config';
+import wordmarkImage from '../../../src/assets/sheepkinn-stencil-source.png?url';
+import { withBase, withoutBase } from '../utils/paths';
+import ThemeToggle from './ThemeToggle.astro';
+const path = withoutBase(Astro.url.pathname);
+const active = (href: string) => (path.startsWith(href) ? ('page' as const) : undefined);
+---
+
+<a href="#main-content" class="skip-link">跳到正文</a>
+<header class="site-header">
+  <div class="header-inner shell">
+    <a class="brand" href={withBase('/')} aria-label="SHEEPKINN 首页">
+      <svg class="brand-stencil" viewBox="0 0 1760 308" aria-hidden="true">
+        <defs>
+          <filter id="header-wordmark-contrast" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="1.08" intercept="-0.06" />
+              <feFuncG type="linear" slope="1.08" intercept="-0.06" />
+              <feFuncB type="linear" slope="1.08" intercept="-0.06" />
+            </feComponentTransfer>
+          </filter>
+          <mask id="header-wordmark-mask" maskUnits="userSpaceOnUse" width="1760" height="308">
+            <image href={wordmarkImage} x="-177" y="-203" width="2106" height="747" filter="url(#header-wordmark-contrast)" />
+          </mask>
+        </defs>
+        <rect width="1760" height="308" fill="currentColor" mask="url(#header-wordmark-mask)" />
+      </svg>
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      {
+        config.nav.map((item) => (
+          <a href={withBase(item.href)} aria-current={active(item.href)}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-tools">
+      <a
+        class="search-trigger"
+        href={withBase('/search/')}
+        data-search-palette-trigger
+        aria-label="搜索 ⌘ K"
+        ><svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+          ><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg
+        ><span>搜索</span><kbd aria-hidden="true">⌘ K</kbd></a
+      >
+      <ThemeToggle />
+      <details class="mobile-menu">
+        <summary aria-label="展开或收起导航"><span></span><span></span></summary>
+        <nav aria-label="移动导航">
+          {
+            config.nav.map((item) => (
+              <a href={withBase(item.href)} aria-current={active(item.href)}>
+                {item.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))
+          }<a href={withBase('/search/')}>全文搜索 <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (menu?.open && e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+  });
+</script>

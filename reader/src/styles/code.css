@@ -1,0 +1,186 @@
+:root {
+  --paper-code-inline: #ece8de;
+  --paper-code-command: #f0eee6;
+  --paper-code-titlebar: #e9e5dc;
+  --paper-code-border: #d8d2c8;
+  --paper-code-ink: #433e38;
+  --paper-code-muted: #686158;
+  --paper-code-hover: #ded8cc;
+  --paper-code-red: #c8887c;
+  --paper-code-yellow: #c6a56c;
+  --paper-code-green: #91a283;
+}
+
+:root[data-theme='dark'] {
+  --paper-code-inline: #36332c;
+  --paper-code-command: #282822;
+  --paper-code-titlebar: #33312a;
+  --paper-code-border: #565044;
+  --paper-code-ink: #e4dcd0;
+  --paper-code-muted: #b9b0a1;
+  --paper-code-hover: #49443a;
+  --paper-code-red: #b77c73;
+  --paper-code-yellow: #ae9467;
+  --paper-code-green: #899b7c;
+}
+
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--inline-code-bg, var(--paper-code-inline));
+  color: var(--inline-code-ink, var(--paper-code-ink));
+  padding: 0.1em 0.34em;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.paper-code {
+  min-width: 0;
+  margin-block: var(--space-8) var(--space-10);
+}
+
+.paper-code .frame {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--paper-code-ink);
+  background: var(--paper-code-command);
+  border: 1px solid var(--paper-code-border);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.paper-code :where(.frame) pre {
+  min-width: 0;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  scrollbar-color: var(--paper-code-border) transparent;
+}
+
+.paper-code .paper-code-header {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 2.625rem;
+  margin: 0;
+  padding: 0.35rem 4.25rem;
+  color: var(--paper-code-ink);
+  background: var(--paper-code-titlebar);
+  border-bottom: 1px solid var(--paper-code-border);
+  font: 600 0.8125rem / 1.3 var(--font-sans);
+}
+
+.paper-code-window .paper-code-header::before {
+  position: absolute;
+  inset-inline-start: 0.875rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--paper-code-red);
+  border-radius: 50%;
+  box-shadow:
+    0.875rem 0 var(--paper-code-yellow),
+    1.75rem 0 var(--paper-code-green);
+  content: '';
+}
+
+.paper-code-title {
+  max-width: 100%;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paper-code-number {
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: calc(var(--paper-code-digits) * 1ch + 1.2rem);
+  font-variant-numeric: tabular-nums;
+  padding-inline: 0.65rem 0.55rem;
+  color: var(--paper-code-muted);
+  text-align: end;
+  user-select: none;
+}
+
+.paper-code .copy {
+  inset-block-start: 0.3125rem;
+  inset-inline-end: 0.5rem;
+}
+
+.paper-code :where(.copy) button {
+  width: 2rem;
+  height: 2rem;
+  opacity: 1;
+  background: transparent;
+  border-radius: 5px;
+}
+
+.paper-code :where(.copy) button:where(:hover, :focus-visible) {
+  background: var(--paper-code-hover);
+}
+
+.paper-code .paper-code-command {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  padding-inline-end: 2.875rem;
+  border-radius: 0.55rem;
+}
+
+.paper-code-command .paper-code-header {
+  min-height: 0;
+  padding: 0 0 0 0.875rem;
+  color: var(--paper-code-muted);
+  background: transparent;
+  border: 0;
+  font-size: 1.1rem;
+}
+
+.paper-code-command pre {
+  background: transparent;
+}
+
+.paper-code-command code {
+  --ec-codePadBlk: 0.55rem;
+  --ec-codePadInl: 0.65rem;
+}
+
+.paper-code-platforms {
+  min-width: 0;
+  margin-block: var(--space-8) var(--space-10);
+}
+
+.paper-code-platforms .paper-code {
+  margin: 0;
+}
+
+.paper-code-platforms [hidden] {
+  display: none;
+}
+
+.paper-code-platform-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.paper-code-platform-options button {
+  min-height: 2rem;
+  padding: 0.2rem 0.75rem;
+  color: var(--paper-code-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: 500 0.8125rem / 1.3 var(--font-sans);
+  cursor: pointer;
+}
+
+.paper-code-platform-options button:is(:hover, [aria-pressed='true']) {
+  color: var(--paper-code-ink);
+  background: var(--paper-code-titlebar);
+  border-color: var(--paper-code-border);
+}

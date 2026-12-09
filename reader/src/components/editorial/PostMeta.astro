@@ -1,0 +1,16 @@
+---
+import type { Post } from '../../lib/posts';
+import { dateLabel } from '../../lib/posts';
+interface Props {
+  post: Post;
+  index?: string;
+}
+const { post, index } = Astro.props;
+---
+
+<div class="editorial-meta">
+  {index && <span>{index}</span>}<span class="category-label">{post.data.category ?? '随笔'}</span
+  ><time datetime={post.data.pubDate.toISOString()}>{dateLabel(post.data.pubDate)}</time>{
+    post.data.sample && <span class="sample-label">示例</span>
+  }
+</div>

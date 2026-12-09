@@ -1,0 +1,21 @@
+---
+import Figure, { type FigureProps } from './Figure.astro';
+
+type Props = FigureProps;
+const figure = Astro.props;
+const hasContinuation = Astro.slots.has('continuation');
+const sizes = '(min-width: 75rem) 68rem, 94vw';
+---
+
+{
+  hasContinuation ? (
+    <div class="mag-wide mag-wide--continuation">
+      <Figure sizes={sizes} {...figure} />
+      <div class="mag-wide-copy">
+        <slot name="continuation" />
+      </div>
+    </div>
+  ) : (
+    <Figure sizes={sizes} {...figure} class="mag-wide" />
+  )
+}

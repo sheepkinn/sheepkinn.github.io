@@ -1,0 +1,33 @@
+---
+title: "12 月 10 日小记"
+description: "一个新的图标，终于能用的中文输入法，以及想慢下来看看动漫的心情。"
+pubDate: "2025-12-10"
+category: "随笔"
+tags: ["i3","Linux","日常"]
+series: "从零开始的个人网站"
+editorialLayout: "text"
+editorialWeight: 30
+marginNotes: true
+---
+
+import Sidenote from "../../components/magazine/Sidenote.astro";
+
+今日**网站更新**了个 <Sidenote number={1} id="note-favicon" term="icon"><strong>Favicon</strong> 是网站的小图标，浏览器通常会把它显示在标签页和书签里。参见 <a href="https://en.wikipedia.org/wiki/Favicon">Favicon（维基百科）</a>。</Sidenote>，不会出现“反色的女孩”了。
+
+---
+
+今日跟着 m1ngsama 学长配置了<Sidenote number={2} id="note-proxy" term="代理"><strong>代理</strong>是在设备与目标服务器之间转发请求的中间服务。有的软件可以单独设置代理。参见 <a href="https://en.wikipedia.org/wiki/Proxy_server">代理服务器（维基百科）</a>。</Sidenote>，还有安装了 <Sidenote number={3} id="note-i3" term="13 桌面"><strong>i3</strong> 是 X11 下的平铺式窗口管理器。窗口通常会平铺排列，也可以用快捷键在窗口和工作区之间切换。参见 <a href="https://en.wikipedia.org/wiki/I3_(window_manager)">i3（维基百科）</a>。</Sidenote>等，还有 telegram。主要是配置代理花了很多时间，而且最后安装的 telegram 也给输入法切换至中文。晚点的时候，我发现了<Sidenote number={4} id="note-fcitx5" term="解决的方法"><strong>Fcitx 5</strong> 是 Linux 桌面上的输入法框架，可加载拼音等输入法。下面的 <code>exec</code> 让 i3 启动时运行 Fcitx 5，<code>-d</code> 让它在后台运行。参见 <a href="https://fcitx-im.org/wiki/Fcitx_5">Fcitx 官方 Wiki</a>和 <a href="https://i3wm.org/docs/userguide.html#_automatically_starting_applications_on_i3_startup">i3 启动配置文档</a>。</Sidenote>。
+
+```bash
+#vim打开i3的配置文件并在最上方准备插入
+vim ~/.config/i3/config
+```
+
+```bash
+# fcitx5 输入法全局启动
+exec --no-startup-id fcitx5 -d
+```
+
+能运用中文后，我又安装了 <Sidenote number={5} id="note-maim" term="maim"><strong>maim</strong> 是命令行截图工具，可以截取整个屏幕或选中的区域。参见 <a href="https://wiki.archlinux.org/title/Screen_capture">ArchWiki 截图工具</a>和 <a href="https://github.com/naelstrof/maim">maim 项目</a>。</Sidenote> <Sidenote number={6} id="note-xclip" term="xclip"><strong>xclip</strong> 可以从命令行读写 X11 剪贴板。配合 maim，可以把截到的图片放进剪贴板直接粘贴。参见 <a href="https://wiki.archlinux.org/title/Clipboard">ArchWiki 剪贴板</a>和 <a href="https://github.com/astrand/xclip">xclip 项目</a>。</Sidenote> 用于截图，设置了 win+shift+s 是区域截图，win+prtsc 是全屏截图，arch 的探索到处就暂停了。
+
+话说，这几天我总觉得我怪怪的，有点晕晕的感觉，还是先休息为妙。今天（12 月 11 日）偶然间看了几集动漫（成为影之实力者），才恍然发现我已经很久都没有看动漫了欸，有点怀念当初上初中的时候花上几个晚上看完一部番剧就与同学分享的喜悦了。不过，要是当时的我也开始学写代码就好了呢。哎话不多说，这两天姑且先把那个题目的答案和 Claude 写的代码的思路给背下来吧，不然周日现场展示就没话说了。不过，就算失败了当小丑也挺好，人生也总是要扮演丑角的哈哈。另外，我还要看动漫回回血，这年头连动漫都不能静下心来慢慢看了欸，我还是太浮躁了...

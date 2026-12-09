@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="这一页，暂时缺席。"
+  description="这个页面可能已经迁移，试试文章档案或全文搜索。"
+  robots="noindex, follow"
+  canonicalUrl={withBase('/404.html')}
+  pageUrl={withBase('/404.html')}
+>
+  <main id="main-content" class="page-main shell">
+    <header class="page-masthead">
+      <span class="eyebrow">404 / A MISSING PAGE</span><h1>这一页，暂时缺席。</h1><p>
+        地址可能变了，故事还在。可以回到文章档案，或试着搜索。
+      </p>
+    </header>
+    <nav class="taxonomy-chips" aria-label="继续浏览">
+      <a href={withBase('/')}>返回首页 ↗</a><a href={withBase('/posts/')}>文章档案 ↗</a><a
+        href={withBase('/search/')}>全文搜索 ↗</a>
+    </nav>
+  </main>
+</BaseLayout>

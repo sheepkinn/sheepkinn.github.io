@@ -1,0 +1,11 @@
+---
+interface Props {
+  attribution?: string;
+}
+const { attribution } = Astro.props;
+---
+
+<figure class:list={['mag-quote', { 'mag-quote--attributed': attribution }]}>
+  <blockquote><slot /></blockquote>
+  {attribution && <figcaption>{attribution}</figcaption>}
+</figure>

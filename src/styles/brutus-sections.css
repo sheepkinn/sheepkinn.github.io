@@ -1,0 +1,561 @@
+/* Styles for the editorial selection, magazine and special sections only. */
+.reference-section {
+  --reference-panel: #e2dfd7;
+  position: relative;
+  background: #fff;
+  scroll-margin-top: 80px;
+}
+.reference-wrapper {
+  width: calc(100% - 110px);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+.reference-heading {
+  padding-top: 50px;
+  margin-bottom: 40px;
+}
+.reference-heading > div {
+  border-color: #ccc;
+  padding-bottom: 20px;
+}
+.reference-heading .section-title {
+  margin: 0;
+  font-size: 110px;
+  line-height: 110px;
+  letter-spacing: -0.01em;
+}
+.reference-heading p {
+  margin-top: 0;
+  font-size: 15px;
+  line-height: 15px;
+  letter-spacing: 0;
+}
+.reference-section :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+.reference-section a {
+  text-decoration: none;
+}
+.reference-section button {
+  cursor: pointer;
+}
+.reference-section button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.reference-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #171717;
+  border-radius: 9999px;
+  padding: 24px 42px;
+  min-height: 66px;
+  background: #fff;
+  color: #171717;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.reference-more:hover {
+  background: #171717;
+  color: #fff;
+}
+.reference-teaser-image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.reference-teaser-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reference-teaser-copy {
+  padding-inline: 10px;
+  margin-top: 14px;
+}
+.reference-teaser h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.reference-teaser-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: #8e8e8e;
+  text-transform: uppercase;
+}
+.reference-teaser-meta time {
+  margin-right: 4px;
+}
+.reference-category-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* RECOMMEND + REGULARS: a static, white, two-row selection that expands on demand. */
+.reference-recommend {
+  padding: 30px 0 85px;
+}
+.recommend-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 34px 25px;
+}
+.recommend-grid > .reference-teaser {
+  min-width: 0;
+}
+.recommend-grid.is-collapsed > .reference-teaser:nth-child(n + 11) {
+  display: none;
+}
+.recommend-expander {
+  display: none;
+  justify-content: center;
+  margin-top: 38px;
+}
+.recommend-grid:has(> .reference-teaser:nth-child(11)) + .recommend-expander {
+  display: flex;
+}
+.recommend-expander .reference-more {
+  min-width: 220px;
+}
+
+/* REVIEWS: a large feature on the left, two rows of six covers on the right. */
+.reference-magazine {
+  padding-top: 0;
+}
+.magazine-panel {
+  background: var(--reference-panel);
+  padding: 60px;
+}
+.magazine-layout {
+  display: flex;
+  gap: 57px;
+  align-items: start;
+}
+.magazine-current {
+  flex: 0 0 calc((100% - 57px) * 0.5);
+  min-width: 0;
+  text-align: center;
+}
+.magazine-cover-stack {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.magazine-main-cover {
+  width: 100%;
+  aspect-ratio: 0.74;
+}
+.magazine-current-link {
+  display: block;
+}
+.magazine-new-badge {
+  position: absolute;
+  top: -40px;
+  right: -24px;
+  width: 84px;
+  height: 84px;
+}
+.magazine-current-copy {
+  margin-top: 30px;
+}
+.magazine-current-copy p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.magazine-current-copy h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 28.5px;
+  font-weight: 700;
+}
+.magazine-current-copy p:last-child {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+}
+.magazine-archive {
+  flex: 1;
+  min-width: 0;
+  scroll-margin-top: 100px;
+}
+.magazine-backissue-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+.magazine-backissue {
+  display: block;
+  min-width: 0;
+}
+.magazine-small-cover {
+  width: 100%;
+  max-width: 112.25px;
+  margin-inline: auto;
+  aspect-ratio: 0.74;
+}
+.magazine-backissue:hover .magazine-small-cover {
+  opacity: 0.85;
+}
+.magazine-more {
+  text-align: center;
+  margin-top: 26px;
+}
+.magazine-more .reference-more {
+  padding-block: 22px;
+  font-size: 15px;
+}
+
+/* SPECIAL: three 1.9:1 graphic banners on desktop, centered touch rail on mobile. */
+.reference-special {
+  padding: 50px 0 85px;
+}
+.special-viewport {
+  overflow: hidden;
+}
+.special-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.special-banner {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.9;
+  min-width: 0;
+  border: 2px solid #171717;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #171717;
+  background: #fff;
+}
+.special-banner .wordmark {
+  font-size: clamp(20px, 2.4vw, 34px);
+}
+.special-feature-image {
+  display: block;
+  width: 54%;
+  height: 100%;
+  object-fit: cover;
+}
+.special-feature-copy {
+  position: absolute;
+  inset: 0 0 0 54%;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.special-feature-copy > span:not(.wordmark) {
+  font: 500 17px var(--font-display);
+  margin-top: 7px;
+}
+.special-feature-copy strong {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-top: 18px;
+}
+.special-feature-copy small {
+  font: 500 10px var(--font-display);
+  margin-top: 6px;
+}
+.special-map-background {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.special-map-sheet {
+  position: absolute;
+  inset: 15px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 3px solid #171717;
+  padding: 12px 18px;
+}
+.special-map-phone {
+  width: 84px;
+  height: 154px;
+  max-height: 100%;
+  flex-shrink: 0;
+  border: 3px solid #171717;
+  border-radius: 15px;
+  padding: 13px 4px 3px;
+  position: relative;
+  background: #f3f0e7;
+  overflow: hidden;
+}
+.special-map-phone::before {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 7px;
+  border-radius: 8px;
+  background: #171717;
+  left: 50%;
+  top: 4px;
+  transform: translateX(-50%);
+}
+.special-map-phone svg {
+  height: 100%;
+  width: 100%;
+}
+.special-map-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.special-map-copy strong {
+  font: 800 37px/0.9 var(--font-display);
+}
+.special-map-copy small {
+  font-size: 10px;
+  line-height: 1.6;
+  font-weight: 700;
+  margin-top: 15px;
+}
+.special-banner-watch {
+  padding: 16px 18px;
+  background: #edecdc;
+}
+.special-watch-kicker {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.special-watch-title {
+  display: block;
+  font: 600 clamp(35px, 4.4vw, 64px)/1 var(--font-display);
+  color: transparent;
+  -webkit-text-stroke: 1px #171717;
+}
+.special-watch-drawing {
+  position: absolute;
+  width: 100px;
+  height: 140px;
+  top: 22px;
+  right: 22px;
+}
+.special-watch-link {
+  position: absolute;
+  right: 20px;
+  bottom: 15px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 7px 16px;
+  border: 1px solid;
+  font: 400 10px var(--font-display);
+}
+
+@media (min-width: 1024px) {
+  .special-banner:nth-child(n + 4) {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .reference-wrapper {
+    width: 87.3%;
+  }
+  .reference-heading {
+    padding-top: 30px;
+    margin-bottom: 30px;
+  }
+  .reference-heading .section-title {
+    font-size: clamp(40px, 12.785vw, 80px);
+    line-height: 1;
+  }
+  .reference-heading p {
+    font-size: 13px;
+    line-height: 13px;
+  }
+  .reference-recommend {
+    padding-bottom: 45px;
+  }
+  .recommend-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+  .recommend-grid.is-collapsed > .reference-teaser:nth-child(n + 7) {
+    display: none;
+  }
+  .recommend-grid:has(> .reference-teaser:nth-child(7)) + .recommend-expander {
+    display: flex;
+  }
+  .reference-teaser h3 {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .reference-teaser-meta {
+    font-size: 11px;
+    line-height: 16px;
+    gap: 4px;
+  }
+  .reference-more {
+    min-height: 63px;
+    font-size: 13px;
+    padding: 22px 42px;
+    line-height: 18px;
+  }
+  .magazine-more .reference-more {
+    font-size: 13px;
+  }
+  .magazine-panel {
+    padding: 60px 14px;
+  }
+  .magazine-layout {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .magazine-current,
+  .magazine-archive {
+    width: 100%;
+    flex: auto;
+  }
+  .magazine-cover-stack {
+    width: 213px;
+  }
+  .magazine-current-copy {
+    margin-top: 20px;
+  }
+  .magazine-backissue-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .reference-special {
+    padding-top: 30px;
+    padding-bottom: 45px;
+  }
+  .special-viewport {
+    width: 100%;
+  }
+  .special-track {
+    display: flex;
+    gap: 15px;
+    touch-action: pan-y pinch-zoom;
+  }
+  .special-banner {
+    flex: 0 0 270px;
+  }
+  .special-banner .wordmark {
+    font-size: 23px;
+  }
+  .special-feature-copy {
+    padding: 10px 6px;
+  }
+  .special-feature-copy > span:not(.wordmark) {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .special-feature-copy strong {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .special-feature-copy small {
+    font-size: 7px;
+    margin-top: 4px;
+  }
+  .special-map-sheet {
+    inset: 9px 12px;
+    padding: 7px 10px;
+    gap: 9px;
+    border-width: 2px;
+  }
+  .special-map-phone {
+    width: 52px;
+    height: 105px;
+    border-width: 2px;
+    border-radius: 11px;
+  }
+  .special-map-phone::before {
+    width: 24px;
+    height: 5px;
+  }
+  .special-map-copy strong {
+    font-size: 25px;
+  }
+  .special-map-copy small {
+    font-size: 7px;
+    margin-top: 8px;
+  }
+  .special-banner-watch {
+    padding: 10px 12px;
+  }
+  .special-watch-kicker {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+  .special-watch-title {
+    font-size: 42px;
+  }
+  .special-watch-drawing {
+    width: 64px;
+    height: 90px;
+    top: 12px;
+    right: 12px;
+  }
+  .special-watch-link {
+    right: 12px;
+    bottom: 8px;
+    padding: 4px 10px;
+    font-size: 8px;
+    gap: 15px;
+  }
+}
+@media (max-width: 639px) {
+  .reference-wrapper {
+    width: calc(100% - 56px);
+  }
+  .recommend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 15px;
+  }
+  .recommend-grid.is-collapsed > .reference-teaser:nth-child(n + 5) {
+    display: none;
+  }
+  .recommend-grid:has(> .reference-teaser:nth-child(5)) + .recommend-expander {
+    display: flex;
+  }
+  .recommend-grid .reference-teaser-copy {
+    padding: 0 5px;
+    margin-top: 10px;
+  }
+  .reference-special .special-viewport {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reference-section *,
+  .reference-section *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

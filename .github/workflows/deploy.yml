@@ -1,0 +1,67 @@
+name: Deploy Sheepkinn Site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix reader
+
+      - name: Build homepage and Astro reader
+        run: npm run build
+        env:
+          ASTRO_SITE_URL: https://sheepkinn.github.io
+
+      - name: Export static site for GitHub Pages
+        run: |
+          npx --yes wrangler@4.162.0 dev --config .output/server/wrangler.json --local --ip 127.0.0.1 --port 4328 > /tmp/wrangler.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:4328/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          node scripts/export-gpt-site.mjs ./pages-out http://127.0.0.1:4328
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./pages-out/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
