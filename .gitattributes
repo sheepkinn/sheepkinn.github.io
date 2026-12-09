@@ -1,0 +1,8 @@
+# Exclude vendored scripts and standalone static pages from GitHub Linguist language stats
+reader/src/assets/vendor/** linguist-vendored
+public/** linguist-vendored
+reader/public/** linguist-vendored
+package-lock.json linguist-generated
+reader/package-lock.json linguist-generated
+bun.lock linguist-generated
+src/routeTree.gen.ts linguist-generated

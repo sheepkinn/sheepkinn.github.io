@@ -11,14 +11,15 @@ const checkout = resolve(destination);
 const dist = join(checkout, "dist");
 const readJson = async (file) => JSON.parse(await readFile(resolve(root, file), "utf8"));
 const posts = await readJson(".astro-bridge/posts.json");
-const { projects } = await readJson("src/content/legacy/catalog.json");
+const artworkSource = await readFile(resolve(root, "src/data/artwork-gallery.ts"), "utf8");
+const artworkIds = [...artworkSource.matchAll(/id:\s*"([^"]+)"/g)].map((match) => match[1]);
 const paths = [
   "/",
   "/about",
   "/archive",
   "/artworks",
   "/sketches",
-  ...projects.map(({ slug }) => `/journal/${slug}`),
+  ...artworkIds.map((id) => `/journal/${id}`),
 ];
 await mkdir(checkout, { recursive: true });
 const stage = await mkdtemp(join(checkout, ".sites-export-"));
